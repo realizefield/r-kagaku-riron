@@ -64,9 +64,29 @@ h2.sec{font-size:15px;margin:22px 0 8px;color:var(--sub);letter-spacing:.04em;fo
 .chip.on{background:var(--c,var(--pri));border-color:var(--c,var(--pri));color:#fff;font-weight:700}
 .chip.small{font-size:13px;padding:4px 11px;min-height:34px}
 .stickybar{position:sticky;top:0;background:var(--bg);z-index:20;padding:8px 0 8px;margin:0 -14px;padding-left:14px;padding-right:14px;border-bottom:1px solid var(--line)}
-.stickybar .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
-.stickybar .chip{white-space:nowrap;flex:0 0 auto}
-.toolrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+/* 章→単元メニュー */
+.upick{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin:10px 0 6px}
+.upick .allrow{margin-bottom:8px}
+.pklab{font-size:12.5px;font-weight:700;color:var(--sub);margin:0 0 6px;letter-spacing:.04em}
+.chgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.chtab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;font:inherit;font-size:14px;font-weight:700;line-height:1.25;padding:8px 4px;cursor:pointer;min-height:62px;text-align:center;word-break:keep-all}
+.chtab .ci{font-size:22px;line-height:1}
+.chtab .cn{font-size:11px;font-weight:400;color:var(--sub)}
+.chtab:hover{border-color:var(--c)}
+.chtab.on{background:var(--c);border-color:var(--c);color:#fff}
+.chtab.on .cn{color:rgba(255,255,255,.9)}
+.urow{margin-top:10px;border-top:3px solid var(--c);padding-top:8px}
+.urow .chips{gap:7px}
+.urow .chip{text-align:left;line-height:1.35}
+.urow .chip.chall{border-style:dashed}
+.chhead{display:flex;align-items:center;gap:8px;margin:18px 0 8px;font-size:17px;font-weight:800;color:var(--ink)}
+.chhead .cb{display:inline-block;width:8px;height:22px;border-radius:4px;background:var(--c)}
+.chhead small{font-weight:400;color:var(--sub);font-size:13px}
+.curu{font-size:13px;font-weight:700;color:var(--sub);margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.unav{display:flex;justify-content:space-between;gap:10px;margin:18px 0 4px}
+.unav button{flex:1;max-width:48%}
+@media (max-width:720px){.chgrid{grid-template-columns:repeat(3,1fr)}}
+.toolrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:14px;margin-right:6px}
 .switch input{position:absolute;opacity:0;width:0;height:0}
 .sl{width:46px;height:26px;background:#bbb;border-radius:99px;position:relative;transition:.2s}
@@ -7584,12 +7604,17 @@ function viewHome(m){
   html+='<div class="bars">';
   [3,2,1].forEach(function(n){var p=prog(function(x){return x.i===n;});html+='<div class="bar"><span class="bl">'+stars(n)+'</span><div class="track"><div class="fill" style="width:'+p.pct+'%"></div></div><span class="bp">'+p.k+'/'+p.tot+'</span></div>';});
   html+='</div></section>';
-  html+='<h2 class="sec">単元から選ぶ</h2><div class="ugrid">';
-  UNITS.forEach(function(u){
+  html+='<h2 class="sec">単元から選ぶ</h2>';
+  CHAPTERS.forEach(function(c){
+  var cp=prog(function(x){return x.u.charAt(0)===c.k;});
+  html+='<div class="chhead" style="--c:'+c.color+'"><span class="cb"></span>'+c.icon+' '+c.n+' <small>'+c.units.length+' 単元・'+cp.k+'/'+cp.tot+' 覚えた</small></div><div class="ugrid">';
+  c.units.forEach(function(u){
     var p=prog(function(x){return x.u===u.id;});
     html+='<div class="ucard" style="--c:'+u.color+'"><div class="uh"><span class="ui">'+u.icon+'</span><b>'+u.name+'</b></div><div class="track"><div class="fill" style="width:'+p.pct+'%"></div></div><div class="um">'+p.k+' / '+p.tot+' 覚えた</div><div class="ub"><button data-a="study" data-u="'+u.id+'">📖 まとめ</button><button data-a="cards" data-u="'+u.id+'">🃏 カード</button><button data-a="quiz" data-u="'+u.id+'">✏️ クイズ</button></div></div>';
   });
-  html+='</div><section class="card note"><h2>この教材について</h2><p>江原予備校の理論化学プリント（物質の状態：物質の三態と状態変化、粒子の結合と結晶、気体の法則、溶解度、希薄溶液の性質・コロイド、化学反応とエネルギー：熱化学）の内容から作りました。赤字の部分は「赤シート」で隠して練習できます。図は「図」タブでもまとめて見られます。</p><p class="small">進捗はこの端末のブラウザに保存されます。別の端末とは共有されません。</p><button class="btn small" id="reset">進捗をリセット</button><div id="rsbox"></div></section>';
+  html+='</div>';
+  });
+  html+='<section class="card note"><h2>この教材について</h2><p>江原予備校の理論化学プリント（物質の状態：物質の三態と状態変化、粒子の結合と結晶、気体の法則、溶解度、希薄溶液の性質・コロイド、化学反応とエネルギー：熱化学）の内容から作りました。赤字の部分は「赤シート」で隠して練習できます。図は「図」タブでもまとめて見られます。</p><p class="small">進捗はこの端末のブラウザに保存されます。別の端末とは共有されません。</p><button class="btn small" id="reset">進捗をリセット</button><div id="rsbox"></div></section>';
   m.innerHTML=html;
   $("#today").onclick=function(){go("cards",{mode:"today"});};
   var w=$("#wr");if(w)w.onclick=function(){go("quiz",{wrongOnly:true});};
@@ -7610,18 +7635,46 @@ document.addEventListener("keydown",function(e){
   if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("cz")){e.preventDefault();e.target.classList.toggle("open");}
 });
 
-/* ---- まとめ ---- */
+/* ---- 章（単元のまとまり） ---- */
+var CHAPTERS=[
+ {k:"s",s:"三態",n:"物質の三態と状態変化",icon:"🧊",color:"#3f6fd8"},
+ {k:"g",s:"気体",n:"気体の法則",icon:"🎈",color:"#e0602a"},
+ {k:"y",s:"溶解度",n:"溶解度",icon:"💧",color:"#16968a"},
+ {k:"k",s:"結晶",n:"粒子の結合と結晶",icon:"💎",color:"#7a5bd6"},
+ {k:"f",s:"沸点・<wbr>コロイド",n:"沸点上昇・凝固点降下・コロイド",icon:"♨️",color:"#2a97c8"},
+ {k:"h",s:"熱化学",n:"熱化学（エンタルピー）",icon:"🔥",color:"#d23b2e"}
+];
+CHAPTERS.forEach(function(c){c.units=UNITS.filter(function(u){return u.id.charAt(0)===c.k;});});
+CHAPTERS=CHAPTERS.filter(function(c){return c.units.length;});
+var UORDER=[];CHAPTERS.forEach(function(c){c.units.forEach(function(u){UORDER.push(u);});});
+function chOf(id){var k=String(id).indexOf("ch:")===0?id.slice(3):String(id).charAt(0);for(var i=0;i<CHAPTERS.length;i++)if(CHAPTERS[i].k===k)return CHAPTERS[i];return null;}
+/* sel が "all" / "ch:x"（章ぜんぶ）/ 単元id のとき、単元 uid が入るか */
+function inSel(sel,uid){return sel==="all"||sel===uid||(String(sel).indexOf("ch:")===0&&uid.charAt(0)===sel.slice(3));}
+function selName(sel){if(sel==="all")return "ぜんぶの単元";var c=chOf(sel);if(String(sel).indexOf("ch:")===0)return c.icon+" "+c.n+"（章ぜんぶ）";var u=UMAP[sel];return u?u.icon+" "+u.name:"";}
+/* 章→単元の2段メニュー。withAll のときは「ぜんぶ」「この章ぜんぶ」も選べる */
 function unitChips(cur,fn,withAll){
-  var h='<div class="chips">';
-  if(withAll)h+='<button class="chip'+(cur==="all"?" on":"")+'" data-u="all">ぜんぶ</button>';
-  UNITS.forEach(function(u){h+='<button class="chip'+(cur===u.id?" on":"")+'" data-u="'+u.id+'" style="--c:'+u.color+'">'+u.icon+" "+u.name.replace(/（.*$/,"")+'</button>';});
+  var ch=chOf(cur);
+  var h='<div class="upick">';
+  if(withAll)h+='<div class="allrow chips"><button class="chip'+(cur==="all"?" on":"")+'" data-u="all">📚 ぜんぶの単元</button></div>';
+  h+='<div class="pklab">① 章をえらぶ</div><div class="chgrid">';
+  CHAPTERS.forEach(function(c){h+='<button class="chtab'+(ch===c?" on":"")+'" data-u="'+(withAll?"ch:"+c.k:c.units[0].id)+'" style="--c:'+c.color+'"><span class="ci">'+c.icon+'</span>'+c.s+'<span class="cn">'+c.units.length+' 単元</span></button>';});
+  h+='</div>';
+  if(ch){
+    h+='<div class="urow" style="--c:'+ch.color+'"><div class="pklab">② 単元をえらぶ（'+ch.n+'）</div><div class="chips">';
+    if(withAll)h+='<button class="chip chall'+(cur==="ch:"+ch.k?" on":"")+'" data-u="ch:'+ch.k+'">この章ぜんぶ</button>';
+    ch.units.forEach(function(u){h+='<button class="chip'+(cur===u.id?" on":"")+'" data-u="'+u.id+'">'+u.icon+" "+u.name.replace(/（.*$/,"")+'</button>';});
+    h+='</div></div>';
+  }else if(withAll)h+='<p class="small" style="margin:8px 0 0">章をタップすると、その章の単元が出ます。</p>';
   return h+'</div>';
 }
+function bindPick(m,fn){Array.prototype.forEach.call(m.querySelectorAll(".upick [data-u]"),function(b){b.onclick=function(){fn(b.getAttribute("data-u"));};});}
+
+/* ---- まとめ ---- */
 function viewStudy(m,arg){
-  var cur=(arg&&arg.u)||UNITS[0].id;var onlyTop=false;var showAll=false;
+  var cur=(arg&&arg.u&&UMAP[arg.u])?arg.u:UORDER[0].id;var onlyTop=false;var showAll=false;
   function draw(){
     var u=UMAP[cur];
-    var h='<div class="stickybar">'+unitChips(cur)+'<div class="toolrow"><label class="switch"><input type="checkbox" id="sheet" '+(S.sheet?"checked":"")+'><span class="sl"></span><span class="st">赤シート</span></label><button class="chip small'+(onlyTop?" on":"")+'" id="top">★★★だけ</button><button class="chip small" id="rev">ぜんぶ開閉</button></div></div>';
+    var h=unitChips(cur)+'<div class="stickybar"><div class="toolrow"><span class="curu">'+u.icon+' '+u.name.replace(/（.*$/,"")+'</span><label class="switch"><input type="checkbox" id="sheet" '+(S.sheet?"checked":"")+'><span class="sl"></span><span class="st">赤シート</span></label><button class="chip small'+(onlyTop?" on":"")+'" id="top">★★★だけ</button><button class="chip small" id="rev">ぜんぶ開閉</button><button class="chip small" id="chg">📚 単元をかえる</button></div></div>';
     h+='<section class="uhead" style="--c:'+u.color+'"><h1>'+u.icon+" "+u.name+'</h1><div class="top3"><b>まず、この3つ</b><ol>'+u.top3.map(function(t){return "<li>"+t+"</li>";}).join("")+'</ol></div></section>';
     if(u.pat&&u.pat.length){
       h+='<h2 class="sec">解き方のパターン</h2><div class="patlist">';
@@ -7653,9 +7706,13 @@ function viewStudy(m,arg){
       h+='<div class="pt i'+p.i+'"><div class="pl">'+stars(p.i)+'</div><div class="pb">'+cz(p.t,S.sheet)+'</div><button class="okb'+(known(p.id)?" on":"")+'" data-id="'+p.id+'" aria-label="覚えた">'+(known(p.id)?"✓ 覚えた":"○ まだ")+'</button></div>';
     });
     h+='</div><div class="btnrow center"><button class="btn primary" id="gocards">この単元をカードで練習</button><button class="btn" id="goquiz">この単元のクイズ</button></div>';
+    var ui=UORDER.indexOf(u),pv=UORDER[ui-1],nx=UORDER[ui+1];
+    h+='<div class="unav">'+(pv?'<button class="btn small" data-go="'+pv.id+'">◀ 前の単元<br>'+pv.icon+' '+pv.name.replace(/（.*$/,"")+'</button>':'<span></span>')+(nx?'<button class="btn small" data-go="'+nx.id+'">次の単元 ▶<br>'+nx.icon+' '+nx.name.replace(/（.*$/,"")+'</button>':'<span></span>')+'</div>';
     m.innerHTML=h;
     m.classList.toggle("sheeton",S.sheet);
-    Array.prototype.forEach.call(m.querySelectorAll(".chips .chip"),function(b){b.onclick=function(){cur=b.getAttribute("data-u");draw();window.scrollTo(0,0);};});
+    bindPick(m,function(v){cur=v;draw();window.scrollTo(0,0);});
+    Array.prototype.forEach.call(m.querySelectorAll(".unav [data-go]"),function(b){b.onclick=function(){cur=b.getAttribute("data-go");draw();window.scrollTo(0,0);};});
+    $("#chg").onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};
     $("#sheet").onchange=function(){S.sheet=this.checked;save();draw();};
     $("#top").onclick=function(){onlyTop=!onlyTop;draw();};
     $("#rev").onclick=function(){var cs=m.querySelectorAll(".cz");var anyHidden=Array.prototype.some.call(cs,function(c){return !c.classList.contains("open");});Array.prototype.forEach.call(cs,function(c){c.classList.toggle("open",anyHidden);});};
@@ -7682,7 +7739,7 @@ function viewCards(m,arg){
     var d=buildDeck(cfg);
     h+='<div class="btnrow center"><button class="btn primary big" id="start" '+(d.length?"":"disabled")+'>'+(d.length?d.length+"枚で始める":"対象のカードがありません")+'</button></div><div class="btnrow center"><button class="btn" id="t10">今日の10枚（おまかせ）</button></div>';
     m.innerHTML=h;
-    Array.prototype.forEach.call(m.querySelectorAll(".chips .chip[data-u]"),function(b){b.onclick=function(){cfg.u=b.getAttribute("data-u");setup();};});
+    bindPick(m,function(v){cfg.u=v;setup();});
     Array.prototype.forEach.call(m.querySelectorAll("#imps .chip"),function(b){b.onclick=function(){cfg.imp=b.getAttribute("data-i");setup();};});
     Array.prototype.forEach.call(m.querySelectorAll("#onlys .chip"),function(b){b.onclick=function(){cfg.only=b.getAttribute("data-o");setup();};});
     var st=$("#start");if(st)st.onclick=function(){startCards(m,d,"カード");};
@@ -7692,7 +7749,7 @@ function viewCards(m,arg){
 }
 function buildDeck(cfg){
   var minI=parseInt(cfg.imp,10);
-  var d=ALL.filter(function(p){return (cfg.u==="all"||p.u===cfg.u)&&p.i>=minI&&(cfg.only==="all"||!known(p.id));});
+  var d=ALL.filter(function(p){return inSel(cfg.u,p.u)&&p.i>=minI&&(cfg.only==="all"||!known(p.id));});
   return shuffle(d).sort(function(a,b){return b.i-a.i;}).slice(0,40);
 }
 function todayDeck(){
@@ -7737,15 +7794,15 @@ function viewQuiz(m,arg){
   var cfg={u:arg.u||"all",n:10,imp:"1"};
   if(arg.wrongOnly){startQuiz(m,QUIZ.filter(function(q){return S.wrong[q.id];}),"まちがえた問題");return;}
   function setup(){
-    var cnt=QUIZ.filter(function(q){return (cfg.u==="all"||q.u===cfg.u)&&q.i>=parseInt(cfg.imp,10);}).length;
+    var cnt=QUIZ.filter(function(q){return inSel(cfg.u,q.u)&&q.i>=parseInt(cfg.imp,10);}).length;
     var wn=Object.keys(S.wrong).length;
     var h='<h1 class="pg">✏️ 4択クイズ</h1><p class="lead">まちがえた問題は記録されて、あとでまとめて復習できます。</p><h2 class="sec">単元</h2>'+unitChips(cfg.u,null,true)+'<h2 class="sec">重要度</h2><div class="chips" id="imps">'+[["3","★★★ だけ"],["1","ぜんぶ"]].map(function(x){return '<button class="chip'+(cfg.imp===x[0]?" on":"")+'" data-i="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div><h2 class="sec">問題数</h2><div class="chips" id="ns">'+[5,10,20,30].map(function(x){return '<button class="chip'+(cfg.n===x?" on":"")+'" data-n="'+x+'">'+x+'問</button>';}).join("")+'</div><div class="btnrow center"><button class="btn primary big" id="start" '+(cnt?"":"disabled")+'>'+(cnt?"始める（"+Math.min(cnt,cfg.n)+"問）":"問題がありません")+'</button></div>'+(wn?'<div class="btnrow center"><button class="btn" id="wr">まちがえた問題 '+wn+'問を復習</button></div>':"");
     m.innerHTML=h;
-    Array.prototype.forEach.call(m.querySelectorAll(".chips .chip[data-u]"),function(b){b.onclick=function(){cfg.u=b.getAttribute("data-u");setup();};});
+    bindPick(m,function(v){cfg.u=v;setup();});
     Array.prototype.forEach.call(m.querySelectorAll("#imps .chip"),function(b){b.onclick=function(){cfg.imp=b.getAttribute("data-i");setup();};});
     Array.prototype.forEach.call(m.querySelectorAll("#ns .chip"),function(b){b.onclick=function(){cfg.n=parseInt(b.getAttribute("data-n"),10);setup();};});
     var st=$("#start");if(st)st.onclick=function(){
-      var pool=QUIZ.filter(function(q){return (cfg.u==="all"||q.u===cfg.u)&&q.i>=parseInt(cfg.imp,10);});
+      var pool=QUIZ.filter(function(q){return inSel(cfg.u,q.u)&&q.i>=parseInt(cfg.imp,10);});
       startQuiz(m,shuffle(pool).slice(0,cfg.n),"クイズ");};
     var w=$("#wr");if(w)w.onclick=function(){startQuiz(m,QUIZ.filter(function(q){return S.wrong[q.id];}),"まちがえた問題");};
   }
@@ -7815,9 +7872,9 @@ function viewFigs(m,arg){
   var cur=(arg&&arg.u)||"all";
   function draw(){
     var h='<h1 class="pg">🖼️ 図で覚える</h1><p class="lead">グラフ・状態図・装置・結晶格子の図です。「問題（空欄）」で自分で答えを考えてから、「答え」で確かめましょう。</p>'+unitChips(cur,null,true);
-    UNITS.forEach(function(u){if(cur!=="all"&&u.id!==cur)return;if(!u.figs||!u.figs.length)return;h+='<h2 class="sec">'+u.icon+" "+u.name+'</h2>';u.figs.forEach(function(f){h+=figCard(f);});});
+    UORDER.forEach(function(u){if(!inSel(cur,u.id))return;if(!u.figs||!u.figs.length)return;h+='<h2 class="sec">'+u.icon+" "+u.name+'</h2>';u.figs.forEach(function(f){h+=figCard(f);});});
     m.innerHTML=h;
-    Array.prototype.forEach.call(m.querySelectorAll(".chips .chip"),function(b){b.onclick=function(){cur=b.getAttribute("data-u");draw();window.scrollTo(0,0);};});
+    bindPick(m,function(v){cur=v;draw();window.scrollTo(0,0);});
     bindFigs(m);
   }
   draw();
