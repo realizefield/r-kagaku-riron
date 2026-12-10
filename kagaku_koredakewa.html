@@ -1,0 +1,3644 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>化学これだけは ─ 共通テスト対策 重要ポイント4択</title>
+<style>
+:root{--ink:#0f1923;--paper:#f2f0eb;--card:#fffefb;--gold:#c8972a;--gold2:#f0c040;--red:#c0392b;--blue:#1a3a6b;--green:#1a6b3a;--muted:#6b7a99;--border:#d8d3c8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'BIZ UDPGothic','Hiragino Kaku Gothic ProN','Meiryo',sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.85;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hdr{background:var(--ink);color:#fff;padding:10px 16px;position:sticky;top:0;z-index:50;box-shadow:0 3px 14px rgba(0,0,0,.45)}
+.hdr-sub{font-size:.7em;opacity:.6;letter-spacing:.1em}
+.hdr-title{font-size:1.1em;font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h2{font-size:1.1em;color:var(--blue);border-left:6px solid var(--gold);padding-left:10px;margin:18px 0 10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.btn{display:inline-block;border:none;border-radius:10px;padding:12px 18px;font-size:1em;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none;text-align:center;line-height:1.4}
+.btn-main{background:var(--blue);color:#fff}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-sub{background:#fff;color:var(--ink);border:2px solid var(--border)}
+.btn-block{display:block;width:100%;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.row .btn{flex:1 1 200px}
+.unit{display:flex;align-items:center;gap:12px;cursor:pointer}
+.unit:hover{border-color:var(--gold)}
+.unit-no{font-size:1.5em;font-weight:700;color:var(--gold);min-width:2em;text-align:center}
+.unit-body{flex:1}
+.unit-t{font-weight:700}
+.unit-s{font-size:.8em;color:var(--muted);line-height:1.5}
+.badge{font-size:.75em;border-radius:20px;padding:2px 10px;font-weight:700;white-space:nowrap}
+.b-ok{background:#e3f4e8;color:var(--green)}
+.b-ng{background:#fde8e5;color:var(--red)}
+.b-no{background:#eee;color:var(--muted)}
+.pts li{margin:0 0 10px 1.3em}
+/* 赤シート */
+.rs{color:var(--red);font-weight:700;border-radius:3px;padding:0 2px}
+.sheetbox.closed .rs{color:transparent;background:#e2746a;user-select:none;-webkit-user-select:none}
+.sheetbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 12px;position:sticky;top:58px;z-index:40;background:var(--paper);padding:6px 0}
+.q-card.collapsed .q-text,.q-card.collapsed .choice,.q-card.collapsed .fb{display:none}
+.okline{display:none;color:var(--green);font-weight:700;cursor:pointer}
+.q-card.collapsed .okline{display:inline}
+.petal{position:fixed;top:-30px;z-index:200;pointer-events:none;will-change:transform;border-radius:100% 0 100% 0;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--dx),115vh,0) rotate(var(--rot))}}
+.sheetbar .small{flex:1 1 200px}
+.q-card .q-no{font-weight:700;color:var(--gold);font-size:.9em}
+.q-unit{font-size:.75em;color:var(--muted)}
+.q-text{font-size:1.05em;font-weight:700;margin:2px 0 10px;line-height:1.7}
+.choice{display:flex;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:1em;font-family:inherit;cursor:pointer;line-height:1.6}
+.choice:hover:not(:disabled){border-color:var(--blue)}
+.choice .mk{font-weight:700;color:var(--blue);min-width:1.5em}
+.choice.sel{border-color:var(--blue);background:#e8eefb}
+.choice.right{border-color:var(--green);background:#e9f7ee}
+.choice.wrong{border-color:var(--red);background:#fdecea}
+.choice:disabled{cursor:default}
+.q-card.ok{border-left:6px solid var(--green)}
+.q-card.ng{border-left:6px solid var(--red)}
+.explain{background:#fffbe6;border-left:5px solid var(--gold);padding:10px 14px;border-radius:6px;margin:10px 0 4px}
+.verdict{font-weight:700;font-size:1.1em;margin-bottom:4px}
+.verdict.ok{color:var(--green)}.verdict.ng{color:var(--red)}
+.score{font-size:2.2em;font-weight:700;color:var(--blue);text-align:center}
+.small{font-size:.85em;color:var(--muted)}
+.note{font-size:.8em;color:var(--muted);margin-top:8px}
+.warn{color:var(--red);font-weight:700;text-align:center;margin-bottom:8px}
+@media print{
+  .hdr,.btn,.noprint{display:none!important}
+  body{background:#fff;font-size:12pt}
+  .card{break-inside:avoid;border:1px solid #999}
+}
+
+.btn-s{padding:8px 12px;font-size:.9em;margin-top:6px}
+.how ol{margin:6px 0 0 1.4em;font-size:.92em}
+.grp{margin:10px 0 4px}
+.grp-h{font-weight:700;color:var(--blue);font-size:.95em;border-bottom:1px dashed var(--border);padding-bottom:2px;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.grp-a{font-size:.8em;color:var(--gold);text-decoration:none;font-weight:700;white-space:nowrap}
+.sheetbox.closed .rs{cursor:pointer}
+.sheetbox.closed .rs.peek{color:var(--red);background:#fde8e5}
+.sheetbox.closed .rs .katex{visibility:hidden}
+.sheetbox.closed .rs.peek .katex{visibility:visible}
+.choice .katex,.q-text .katex,.explain .katex{font-size:1.02em}
+</style>
+<link rel="stylesheet" href="katex/katex.min.css"><script defer src="katex/katex.min.js"></script><script defer src="katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="hdr"><div class="hdr-sub">江原予備校 GAMBA ／ 共通テスト対策</div><div class="hdr-title">📝 化学これだけは</div></div>
+<div class="wrap" id="app"></div>
+<script>
+window.KCFG={"key": "koredake_kagaku_v1", "title": "化学これだけは", "homeTitle": "化学（理論・無機・有機）　①〜㉔", "homeDesc": "本編「暗記マスター」の★★★（必ず覚える）ポイントを、単元ごとに赤シートで覚えて4択ミニテストで確かめます。まちがえた問題は自動で記録され、「本編で復習」ボタンでその単元のまとめページへ直接飛べます。", "mains": [["理論化学", "https://realizefield.github.io/r-kagaku-riron/"], ["無機化学", "https://realizefield.github.io/h-kagaku-muki/"], ["有機化学", "https://realizefield.github.io/y-kagaku-muki/"]]};
+var CHAPTERS={1:"理論化学（①〜⑧）",2:"無機化学（⑨〜⑯）",3:"有機化学（⑰〜㉔）"};
+var UNITS=[
+{
+"n": 1,
+"ch": 1,
+"t": "物質の三態と状態変化",
+"sub": "熱運動と圧力・三態・状態図・蒸気圧と沸騰",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/s1",
+"ln": "理論化学・物質の三態と状態変化",
+"groups": [
+{
+"name": "熱運動と気体の圧力",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/s1",
+"pts": [
+"物質を構成する粒子が温度に応じて行う無秩序な運動を{{熱運動}}といい、{{高温}}であるほど激しい。",
+"粒子が熱運動によって自然に広がっていく現象を{{拡散}}という。",
+"気体分子が壁面に衝突することで生じる、単位面積 1 m² あたりの力を気体の{{圧力}}という。"
+]
+},
+{
+"name": "三態と状態変化（融解熱・蒸発熱）",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/s2",
+"pts": [
+"固体・液体・気体の3つの状態を物質の{{三態}}という。どの状態をとるかは、粒子間の{{引力}}と粒子の{{熱運動}}の激しさの関係で決まる。",
+"固体から液体になる現象を{{融解}}、そのときの温度を{{融点}}という。",
+"液体から固体になる現象を{{凝固}}、そのときの温度を{{凝固点}}という。"
+]
+},
+{
+"name": "状態図（CO₂・H₂O）",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/s3",
+"pts": [
+"さまざまな温度・圧力で、物質がどの状態で存在するかを示した図を{{状態図}}という。",
+"液体と気体が共存する点を結んだ曲線を{{蒸気圧曲線}}という。",
+"固体と液体が共存する点を結んだ曲線を{{融解曲線}}という。"
+]
+},
+{
+"name": "蒸気圧と沸騰",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/s4",
+"pts": [
+"密閉容器で、蒸発する分子の数と凝縮する分子の数が等しくなった状態を{{気液平衡}}という。",
+"気液平衡のときの蒸気の圧力を{{飽和蒸気圧}}（蒸気圧）という。",
+"蒸気圧は{{温度}}が高くなると大きくなる。"
+]
+}
+],
+"qs": [
+{
+"q": "物質を構成する粒子が、温度に応じて行う無秩序な運動を何という？",
+"c": [
+"熱運動",
+"拡散",
+"振動",
+"ブラウン運動"
+],
+"e": "熱運動は高温であるほど激しくなります。",
+"s": "理論化学／熱運動と気体の圧力",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/s1"
+},
+{
+"q": "固体から液体になる現象を何という？",
+"c": [
+"融解",
+"凝固",
+"昇華",
+"凝縮"
+],
+"e": "そのときの温度が融点です。",
+"s": "理論化学／三態と状態変化（融解熱・蒸発熱）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/s2"
+},
+{
+"q": "固体・液体・気体の三態が共存できる唯一の点を何という？",
+"c": [
+"三重点",
+"臨界点",
+"融点",
+"沸点"
+],
+"e": "CO₂ では －56.6℃、5.2×10⁵ Pa。",
+"s": "理論化学／状態図（CO₂・H₂O）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/s3"
+},
+{
+"q": "密閉容器で、蒸発する分子の数と凝縮する分子の数が等しくなった状態を何という？",
+"c": [
+"気液平衡",
+"化学平衡",
+"飽和状態",
+"過冷却"
+],
+"e": "見かけ上、蒸発が止まって見えます。",
+"s": "理論化学／蒸気圧と沸騰",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/s4"
+},
+{
+"q": "においが部屋全体に広がるように、粒子が熱運動で自然に広がる現象を何という？",
+"c": [
+"拡散",
+"蒸発",
+"昇華",
+"溶解"
+],
+"e": "拡散は粒子の熱運動によって起こります。",
+"s": "理論化学／熱運動と気体の圧力",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/s1"
+},
+{
+"q": "液体から固体になる現象を何という？",
+"c": [
+"凝固",
+"融解",
+"凝縮",
+"昇華"
+],
+"e": "そのときの温度が凝固点です（融点と同じ温度）。",
+"s": "理論化学／三態と状態変化（融解熱・蒸発熱）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/s2"
+},
+{
+"q": "臨界点をこえ、液体と気体の区別ができない状態の物質を何という？",
+"c": [
+"超臨界流体",
+"過冷却液体",
+"飽和蒸気",
+"非晶質"
+],
+"e": "CO₂ の超臨界流体はカフェインの除去などに使われます。",
+"s": "理論化学／状態図（CO₂・H₂O）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/s3"
+},
+{
+"q": "気液平衡のときの蒸気の圧力を何という？",
+"c": [
+"飽和蒸気圧（蒸気圧）",
+"大気圧",
+"分圧",
+"浸透圧"
+],
+"e": "その温度での蒸気の最大の圧力です。",
+"s": "理論化学／蒸気圧と沸騰",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/s4"
+}
+]
+},
+{
+"n": 2,
+"ch": 1,
+"t": "気体の法則",
+"sub": "ボイル・シャルル・状態方程式・分圧・水上捕集・ヘンリー・実在気体",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/g1",
+"ln": "理論化学・気体の法則",
+"groups": [
+{
+"name": "ボイルの法則・シャルルの法則・絶対温度",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/g1",
+"pts": [
+"温度が一定のとき、一定量の気体の体積 V は圧力 P に{{反比例}}する。これを{{ボイル}}の法則という。",
+"ボイルの法則の式：{{$PV=k$}}（一定）、または {{$P_1V_1=P_2V_2$}}"
+]
+},
+{
+"name": "ボイル・シャルルの法則とグラフ",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/g2",
+"pts": [
+"一定量の気体の体積 V は、圧力 P に{{反比例}}し、絶対温度 T に{{比例}}する（ボイル・シャルルの法則）。",
+"ボイル・シャルルの法則の式：{{$\\dfrac{PV}{T}=k$}}、または {{$\\dfrac{P_1V_1}{T_1}=\\dfrac{P_2V_2}{T_2}$}}"
+]
+},
+{
+"name": "気体の状態方程式と分子量",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/g3",
+"pts": [
+"気体の状態方程式：{{$PV=nRT$}}",
+"状態方程式の単位：P は{{Pa}}、V は{{L}}、n は{{mol}}、T は{{K}}。"
+]
+},
+{
+"name": "混合気体（分圧・全圧・平均分子量）",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/g4",
+"pts": [
+"混合気体全体が示す圧力を{{全圧}}、混合気体の全体積を各成分気体が単独で占めるときに示す圧力を{{分圧}}という。",
+"混合気体の全圧は、成分気体の分圧の総和に等しい（{{ドルトンの分圧の法則}}）。"
+]
+},
+{
+"name": "蒸気圧と気体の問題（水上捕集・液化・燃焼）",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/g5",
+"pts": [
+"液体から気体になる速さ（蒸発速度）と、気体から液体になる速さ（凝縮速度）が等しくなった状態を{{気液平衡}}という。",
+"気液平衡のとき、蒸気が示す圧力を{{蒸気圧}}（飽和蒸気圧）という。"
+]
+},
+{
+"name": "気体の溶解度（ヘンリーの法則）",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/g6",
+"pts": [
+"一般に、気体の溶解度は温度が高くなると{{減少}}する。",
+"一定温度で、一定量の液体に溶ける気体の質量（または物質量）は、気体の圧力に{{比例}}する（{{ヘンリー}}の法則）。"
+]
+},
+{
+"name": "実在気体と理想気体",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/g7",
+"pts": [
+"あらゆる条件で気体の状態方程式に従う仮想的な気体を{{理想気体}}という。",
+"実際に存在する気体を{{実在気体}}という。厳密には状態方程式が成り立たない。"
+]
+}
+],
+"qs": [
+{
+"q": "温度一定で、一定量の気体の体積と圧力の関係は？",
+"c": [
+"反比例する（ボイルの法則）",
+"比例する",
+"関係しない",
+"2乗に比例する"
+],
+"e": "$PV=k$（一定）。圧力を2倍にすると体積は$\\dfrac{1}{2}$になります。",
+"s": "理論化学／ボイルの法則・シャルルの法則・絶対温度",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/g1"
+},
+{
+"q": "ボイル・シャルルの法則を表す式は？",
+"c": [
+"$\\dfrac{P_1V_1}{T_1}=\\dfrac{P_2V_2}{T_2}$",
+"$P_1V_1T_1=P_2V_2T_2$",
+"$\\dfrac{P_1T_1}{V_1}=\\dfrac{P_2T_2}{V_2}$",
+"$\\dfrac{V_1}{P_1T_1}=\\dfrac{V_2}{P_2T_2}$"
+],
+"e": "体積は圧力に反比例し、絶対温度に比例します。",
+"s": "理論化学／ボイル・シャルルの法則とグラフ",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/g2"
+},
+{
+"q": "気体の状態方程式は？",
+"c": [
+"$PV=nRT$",
+"$PT=nRV$",
+"$PV=\\dfrac{nR}{T}$",
+"$P=nRTV$"
+],
+"e": "P〔Pa〕、V〔L〕、n〔mol〕、T〔K〕。",
+"s": "理論化学／気体の状態方程式と分子量",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/g3"
+},
+{
+"q": "混合気体全体が示す圧力を何という？",
+"c": [
+"全圧",
+"分圧",
+"蒸気圧",
+"大気圧"
+],
+"e": "全圧 ＝ 分圧の和。",
+"s": "理論化学／混合気体（分圧・全圧・平均分子量）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/g4"
+},
+{
+"q": "液体の蒸発する速さと、気体の凝縮する速さが等しくなった状態を何という？",
+"c": [
+"気液平衡",
+"化学平衡",
+"沸騰",
+"飽和溶液"
+],
+"e": "見かけ上、蒸発も凝縮も止まったように見えます。",
+"s": "理論化学／蒸気圧と気体の問題（水上捕集・液化・燃焼）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/g5"
+},
+{
+"q": "一般に、気体の溶解度は温度が高くなるとどうなる？",
+"c": [
+"小さくなる",
+"大きくなる",
+"変わらない",
+"0 になる"
+],
+"e": "温度が上がると分子の熱運動が活発になり、気体分子が溶液の外へ飛び出しやすくなるからです。",
+"s": "理論化学／気体の溶解度（ヘンリーの法則）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/g6"
+},
+{
+"q": "あらゆる条件で気体の状態方程式に従う、仮想的な気体を何という？",
+"c": [
+"理想気体",
+"実在気体",
+"混合気体",
+"飽和蒸気"
+],
+"e": "実際に存在する気体は実在気体といいます。",
+"s": "理論化学／実在気体と理想気体",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/g7"
+},
+{
+"q": "圧力一定で、一定量の気体の体積と絶対温度の関係は？",
+"c": [
+"比例する（シャルルの法則）",
+"反比例する",
+"関係しない",
+"2乗に比例する"
+],
+"e": "$\\dfrac{V}{T}=k'$（一定）。絶対温度が2倍になると体積も2倍です。",
+"s": "理論化学／ボイルの法則・シャルルの法則・絶対温度",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/g1"
+}
+]
+},
+{
+"n": 3,
+"ch": 1,
+"t": "溶解と溶解度",
+"sub": "溶解のしくみ・溶解度曲線・析出量",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/y1",
+"ln": "理論化学・溶解と溶解度",
+"groups": [
+{
+"name": "溶液と溶解のしくみ",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/y1",
+"pts": [
+"他の物質を溶かす液体を{{溶媒}}、溶媒に溶けた物質を{{溶質}}、溶質が溶媒に溶けてできる均一な液体を{{溶液}}という。",
+"物質がイオンに分かれることを{{電離}}という。",
+"水に溶けたときに電離する物質を{{電解質}}、電離しない物質を{{非電解質}}という。"
+]
+},
+{
+"name": "固体の溶解度と溶解度曲線",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/y2",
+"pts": [
+"固体の溶解度は、溶媒{{100}} g 当たりに溶ける溶質の{{最大}}質量で表す。単位は{{g}}。",
+"一般に、固体の溶解度は温度が高くなるほど{{大きく}}なる。",
+"溶解度まで溶質が溶けた溶液を{{飽和溶液}}という。"
+]
+},
+{
+"name": "パターン③ 析出量（水和物でない）",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/y5",
+"pts": [
+"飽和溶液から温度一定で水を蒸発させると、蒸発した{{水}}に溶けていた溶質が析出する。",
+"％で表した溶液は飽和溶液とは限らないので、まず{{溶質}}と{{水}}の質量を出して考える。"
+]
+},
+{
+"name": "パターン④ 析出量（水和物）",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/y6",
+"pts": [
+"水和物が析出すると、溶質だけでなく{{水}}も溶液から出ていく。",
+"水和物の析出では、析出後の溶液が{{飽和溶液}}であることを使って式を立てる。"
+]
+}
+],
+"qs": [
+{
+"q": "他の物質を溶かす液体を何という？",
+"c": [
+"溶媒",
+"溶質",
+"溶液",
+"溶解度"
+],
+"e": "溶かす液体が溶媒、溶ける物質が溶質、できた均一な液体が溶液です。",
+"s": "理論化学／溶液と溶解のしくみ",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/y1"
+},
+{
+"q": "固体の溶解度の定義は？",
+"c": [
+"溶媒 100 g に溶ける溶質の最大質量〔g〕",
+"溶液 100 g に溶ける溶質の質量",
+"溶媒 1 L に溶ける溶質の物質量",
+"溶液の質量パーセント濃度"
+],
+"e": "単位は g（g/100 g 水）。",
+"s": "理論化学／固体の溶解度と溶解度曲線",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/y2"
+},
+{
+"q": "飽和溶液を冷やしたときの近道 $\\dfrac{\\text{析出量} }{\\text{飽和溶液} }=\\dfrac{S_1-S_2}{100+S_1}$ が使えないのはどれ？",
+"c": [
+"35％ の水溶液を冷やすとき",
+"60℃ の飽和溶液を 20℃ に冷やすとき",
+"80℃ の飽和溶液を 40℃ に冷やすとき",
+"40℃ の飽和溶液 200 g を冷やすとき"
+],
+"e": "最初が飽和溶液でないときは使えません。水に注目して解きます。",
+"s": "理論化学／パターン③ 析出量（水和物でない）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/y5"
+},
+{
+"q": "水和物（$\\mathrm{CuSO_{4} }$・5$\\mathrm{H_{2}O}$）が析出する問題で $\\dfrac{\\text{析出量} }{\\text{飽和溶液} }=\\dfrac{S_1-S_2}{100+S_1}$ が使えない理由は？",
+"c": [
+"結晶といっしょに水も溶液から出ていくから",
+"溶解度が温度で変わらないから",
+"水和物は溶けないから",
+"飽和溶液にならないから"
+],
+"e": "水和水の分だけ溶媒もへるので、水 100 g あたりの考え方がくずれます。",
+"s": "理論化学／パターン④ 析出量（水和物）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/y6"
+},
+{
+"q": "溶媒に溶けた物質を何という？",
+"c": [
+"溶質",
+"溶媒",
+"溶液",
+"飽和溶液"
+],
+"e": "砂糖水なら砂糖が溶質です。",
+"s": "理論化学／溶液と溶解のしくみ",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/y1"
+},
+{
+"q": "一般に、固体の溶解度は温度が高くなるとどうなる？",
+"c": [
+"大きくなる",
+"小さくなる",
+"変わらない",
+"0 になる"
+],
+"e": "溶解度曲線は右上がりのものが多いです。",
+"s": "理論化学／固体の溶解度と溶解度曲線",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/y2"
+},
+{
+"q": "温度一定で飽和溶液から水を蒸発させたときに使う比は？",
+"c": [
+"$\\dfrac{\\text{溶質} }{\\text{水} }=\\dfrac{S}{100}$",
+"$\\dfrac{\\text{溶質} }{\\text{飽和溶液} }=\\dfrac{S}{100+S}$",
+"$\\dfrac{\\text{析出量} }{\\text{飽和溶液} }=\\dfrac{S_1-S_2}{100+S_1}$",
+"$\\dfrac{\\text{溶質} }{\\text{溶液} }=\\dfrac{100}{S}$"
+],
+"e": "蒸発した水に溶けていた分が出ます。",
+"s": "理論化学／パターン③ 析出量（水和物でない）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/y5"
+},
+{
+"q": "$\\mathrm{CuSO_{4} }$ 飽和溶液 W g（溶質 a g）から $\\mathrm{CuSO_{4} }$・5$\\mathrm{H_{2}O}$ が x g 析出した。残った溶液の水の質量は？",
+"c": [
+"$(W-a)-0.36x$ g",
+"$W-a$ g",
+"$(W-a)-x$ g",
+"$(W-a)-0.64x$ g"
+],
+"e": "結晶 x g の中の水 $\\dfrac{90}{250}x=0.36x$ g がへります。",
+"s": "理論化学／パターン④ 析出量（水和物）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/y6"
+}
+]
+},
+{
+"n": 4,
+"ch": 1,
+"t": "粒子の結合と結晶",
+"sub": "単位格子・金属結晶・共有結合の結晶・イオン結晶・分子結晶",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/k1",
+"ln": "理論化学・粒子の結合と結晶",
+"groups": [
+{
+"name": "結晶と非晶質・単位格子の数え方",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/k1",
+"pts": [
+"原子・分子・イオンなどの粒子が規則正しく配列した固体を{{結晶}}という。",
+"粒子の配列が不規則な固体を{{非晶質}}（{{アモルファス}}・無定形固体）という。"
+]
+},
+{
+"name": "金属結晶（原子の数と配位数）",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/k2",
+"pts": [
+"金属の結晶格子は、おもに{{体心立方格子}}・{{面心立方格子}}・{{六方最密構造}}の3種類。",
+"体心立方格子の例：{{Na}}、K、Li、Ba、{{Fe}}"
+]
+},
+{
+"name": "金属結晶（半径・密度・充填率）",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/k3",
+"pts": [
+"体心立方格子では、立方体の{{対角線}}の上で原子が接している。",
+"面心立方格子では、面の{{対角線}}の上で原子が接している。"
+]
+},
+{
+"name": "共有結合の結晶",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/k4",
+"pts": [
+"共有結合の結晶は、{{14}}族元素の{{C}}と{{Si}}をもとにした結晶。",
+"共有結合は強いので、融点が{{高く}}、{{硬い}}。"
+]
+},
+{
+"name": "イオン結晶（NaCl型・CsCl型・ZnS型）",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/k5",
+"pts": [
+"金属元素の陽イオンと非金属元素の陰イオンが{{静電気力}}（クーロン力）で引き合う結合を{{イオン結合}}という。",
+"イオン結合でできた結晶を{{イオン結晶}}という。"
+]
+},
+{
+"name": "分子結晶と氷・結晶のまとめ",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/k6",
+"pts": [
+"ドライアイス・ヨウ素・ナフタレン・水などの分子は、{{分子間力}}（ファンデルワールス力）や{{水素結合}}によって分子結晶をつくる。",
+"分子結晶は結合が弱いので、{{やわらかく}}、融点は{{低い}}ものが多い。"
+]
+}
+],
+"qs": [
+{
+"q": "粒子が規則正しく配列した固体を何という？",
+"c": [
+"結晶",
+"非晶質",
+"液晶",
+"単位格子"
+],
+"e": "結晶の融点は一定です。",
+"s": "理論化学／結晶と非晶質・単位格子の数え方",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/k1"
+},
+{
+"q": "立方体の頂点と各面の中心に原子がある結晶格子は？",
+"c": [
+"面心立方格子",
+"体心立方格子",
+"六方最密構造",
+"NaCl型"
+],
+"e": "面の中心に原子があるので「面心」。",
+"s": "理論化学／金属結晶（原子の数と配位数）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/k2"
+},
+{
+"q": "体心立方格子で、原子が接しているのはどこ？",
+"c": [
+"立方体の対角線の上",
+"面の対角線の上",
+"辺の上",
+"接していない"
+],
+"e": "$\\sqrt{3}\\,a$ ＝ 4r",
+"s": "理論化学／金属結晶（半径・密度・充填率）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/k3"
+},
+{
+"q": "共有結合の結晶をつくるおもな元素は、何族の C と Si？",
+"c": [
+"14 族",
+"1 族",
+"2 族",
+"17 族"
+],
+"e": "ダイヤモンド・黒鉛・Si・$\\mathrm{SiO_{2} }$・SiC",
+"s": "理論化学／共有結合の結晶",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/k4"
+},
+{
+"q": "陽イオンと陰イオンが静電気力で引き合う結合は？",
+"c": [
+"イオン結合",
+"共有結合",
+"金属結合",
+"水素結合"
+],
+"e": "静電気力はクーロン力ともいいます。",
+"s": "理論化学／イオン結晶（NaCl型・CsCl型・ZnS型）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/k5"
+},
+{
+"q": "分子結晶をつくる力は？",
+"c": [
+"分子間力や水素結合",
+"共有結合だけ",
+"イオン結合",
+"金属結合"
+],
+"e": "分子間力はファンデルワールス力ともいいます。",
+"s": "理論化学／分子結晶と氷・結晶のまとめ",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/k6"
+},
+{
+"q": "ガラスのように、粒子の配列が不規則な固体を何という？",
+"c": [
+"非晶質（アモルファス）",
+"結晶",
+"共有結合の結晶",
+"分子結晶"
+],
+"e": "無定形固体ともいいます。",
+"s": "理論化学／結晶と非晶質・単位格子の数え方",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/k1"
+},
+{
+"q": "体心立方格子の単位格子中の原子数は？",
+"c": [
+"2 個",
+"4 個",
+"1 個",
+"8 個"
+],
+"e": "$\\dfrac{1}{8}$×8＋1＝2個",
+"s": "理論化学／金属結晶（原子の数と配位数）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/k2"
+}
+]
+},
+{
+"n": 5,
+"ch": 1,
+"t": "希薄溶液の性質・コロイド",
+"sub": "濃度・沸点上昇・凝固点降下・浸透圧・コロイド",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/f1",
+"ln": "理論化学・希薄溶液の性質・コロイド",
+"groups": [
+{
+"name": "溶液の濃度（3つの濃度と換算）",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/f1",
+"pts": [
+"モル濃度は、溶液 {{1 L}} あたりに溶けている溶質の物質量。単位は {{mol/L}}。",
+"質量モル濃度は、溶媒 {{1 kg}} あたりに溶けている溶質の物質量。単位は {{mol/kg}}。"
+]
+},
+{
+"name": "蒸気圧降下と沸点上昇",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/f2",
+"pts": [
+"不揮発性の物質を溶かした溶液の蒸気圧が、純溶媒の蒸気圧より低くなる現象を{{蒸気圧降下}}という。",
+"溶液の沸点が純溶媒の沸点より高くなる現象を{{沸点上昇}}という。"
+]
+},
+{
+"name": "凝固点降下と冷却曲線",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/f3",
+"pts": [
+"溶液の凝固点が純溶媒の凝固点より低くなる現象を{{凝固点降下}}という。",
+"凝固点降下度 $\\Delta t=K_f\\cdot m$ の $K_f$ を{{モル凝固点降下}}という。"
+]
+},
+{
+"name": "浸透圧",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/f5",
+"pts": [
+"溶液中のある成分だけを通し、ほかの成分は通さない膜を{{半透膜}}という。",
+"溶媒分子が半透膜を通って拡散する現象を{{浸透}}という。"
+]
+},
+{
+"name": "コロイドとその性質",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/f6",
+"pts": [
+"イオンや分子が溶けた、ふつうの溶液を{{真の溶液}}という。",
+"コロイド粒子の直径はおよそ {{$10^{-9}$}} 〜 {{$10^{-7}$}} m。"
+]
+},
+{
+"name": "凝析・塩析・保護コロイド",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/f7",
+"pts": [
+"少量の電解質を加えると沈殿が生じるコロイドを{{疎水コロイド}}という。",
+"多量の電解質を加えないと沈殿しないコロイドを{{親水コロイド}}という。"
+]
+}
+],
+"qs": [
+{
+"q": "質量パーセント濃度の分母は？",
+"c": [
+"溶液の質量",
+"溶媒の質量",
+"溶質の質量",
+"溶液の体積"
+],
+"e": "$\\dfrac{\\text{溶質} }{\\text{溶液} }\\times100$。溶液＝溶質＋溶媒。",
+"s": "理論化学／溶液の濃度（3つの濃度と換算）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/f1"
+},
+{
+"q": "不揮発性の物質を溶かした溶液の蒸気圧は、純溶媒と比べてどうなる？",
+"c": [
+"低くなる",
+"高くなる",
+"変わらない",
+"0 になる"
+],
+"e": "蒸気圧降下。溶媒分子のモル分率が下がり、蒸発しにくくなります。",
+"s": "理論化学／蒸気圧降下と沸点上昇",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/f2"
+},
+{
+"q": "溶液の凝固点が純溶媒より低くなる現象を何という？",
+"c": [
+"凝固点降下",
+"沸点上昇",
+"蒸気圧降下",
+"過冷却"
+],
+"e": "海水が 0℃ で凍らないのはこのためです。",
+"s": "理論化学／凝固点降下と冷却曲線",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/f3"
+},
+{
+"q": "溶液中のある成分だけを通し、ほかは通さない膜を何という？",
+"c": [
+"半透膜",
+"ろ紙",
+"陽イオン交換膜",
+"ガラス膜"
+],
+"e": "セロハン膜は水は通すが、デンプンは通さない。",
+"s": "理論化学／浸透圧",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/f5"
+},
+{
+"q": "コロイド粒子の直径はおよそ？",
+"c": [
+"$10^{-9}$〜$10^{-7}$ m",
+"$10^{-12}$〜$10^{-10}$ m",
+"$10^{-6}$〜$10^{-4}$ m",
+"$10^{-3}$〜$10^{-1}$ m"
+],
+"e": "分子・イオンより大きく、沈殿する粒子より小さい。",
+"s": "理論化学／コロイドとその性質",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/f6"
+},
+{
+"q": "少量の電解質で沈殿するコロイドは？",
+"c": [
+"疎水コロイド",
+"親水コロイド",
+"保護コロイド",
+"真の溶液"
+],
+"e": "例：Fe(OH)₃、硫黄、粘土。",
+"s": "理論化学／凝析・塩析・保護コロイド",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/f7"
+},
+{
+"q": "モル濃度の単位は？",
+"c": [
+"mol/L",
+"mol/kg",
+"g/L",
+"％"
+],
+"e": "溶液 1 L あたりの溶質の物質量です。",
+"s": "理論化学／溶液の濃度（3つの濃度と換算）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/f1"
+},
+{
+"q": "溶液の沸点が純溶媒より高くなる現象を何という？",
+"c": [
+"沸点上昇",
+"蒸気圧降下",
+"凝固点降下",
+"過冷却"
+],
+"e": "蒸気圧が下がるので、大気圧に届く温度が高くなります。",
+"s": "理論化学／蒸気圧降下と沸点上昇",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/f2"
+}
+]
+},
+{
+"n": 6,
+"ch": 1,
+"t": "熱化学（エンタルピー）",
+"sub": "ΔHの符号・反応エンタルピー・ヘスの法則・結合エネルギー・光",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/h1",
+"ln": "理論化学・熱化学（エンタルピー）",
+"groups": [
+{
+"name": "エンタルピーの基礎（ΔH の符号）",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/h1",
+"pts": [
+"一定の圧力のもとで物質がたくわえているエネルギーを{{エンタルピー}}といい、記号 {{H}} で表す。",
+"反応の前後のエンタルピーの変化量を {{ΔH}} と書く。ΔH＝H({{生成物}})－H({{反応物}})。"
+]
+},
+{
+"name": "反応エンタルピーの種類と熱化学反応式",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/h2",
+"pts": [
+"化学反応式の後ろに反応エンタルピー ΔH を書き加えた式を{{熱化学反応式}}という。",
+"熱化学反応式では、中心となる物質の係数を{{1}}にする。ほかの物質の係数は分数になってもよい。"
+]
+},
+{
+"name": "熱量 Q＝mcΔT と反応エンタルピーの測定",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/h4",
+"pts": [
+"熱量 Q〔J〕＝{{質量}}〔g〕×{{比熱}}〔J/(g・K)〕×{{温度変化}}〔K〕",
+"中和エンタルピーは、生じた{{水}} 1 mol あたり。酸と塩基のうち{{少ない}}ほうの mol で決まる。"
+]
+},
+{
+"name": "ヘスの法則（式の足し引き・生成と燃焼）",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/h5",
+"pts": [
+"反応の最初と最後の状態が同じなら、途中の道すじに関係なく ΔH の合計は{{等しい}}。これを{{ヘス}}の法則という。",
+"生成エンタルピーから求めるとき、ΔH＝（{{生成物}}の生成エンタルピーの和）－（{{反応物}}の生成エンタルピーの和）。"
+]
+},
+{
+"name": "結合エネルギーと反応エンタルピー",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/h6",
+"pts": [
+"気体分子の共有結合 1 mol を切るのに必要なエネルギーを{{結合エネルギー}}という。",
+"結合エネルギーから求めるとき、ΔH＝（{{反応物}}の結合エネルギーの和）－（{{生成物}}の結合エネルギーの和）。"
+]
+},
+{
+"name": "化学反応と光",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/h7",
+"pts": [
+"化学反応に伴って光が出る現象を{{化学発光}}という。",
+"ルミノールは塩基性で過酸化水素などと反応し、{{青色}}に発光する。これを{{ルミノール反応}}という。"
+]
+}
+],
+"qs": [
+{
+"q": "一定の圧力のもとで物質がたくわえているエネルギーを何という？",
+"c": [
+"エンタルピー",
+"エントロピー",
+"活性化エネルギー",
+"結合エネルギー"
+],
+"e": "記号 H。H そのものははかれず、変化量 ΔH をはかります。",
+"s": "理論化学／エンタルピーの基礎（ΔH の符号）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/h1"
+},
+{
+"q": "熱化学反応式で、係数を 1 にするのは？",
+"c": [
+"中心となる物質（名前のついた物質）",
+"いつも $\\mathrm{O_{2} }$",
+"いちばん左の物質",
+"いちばん分子量の大きい物質"
+],
+"e": "燃焼なら燃える物質、生成ならできる化合物、中和なら水を 1 にします。",
+"s": "理論化学／反応エンタルピーの種類と熱化学反応式",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/h2"
+},
+{
+"q": "ヘスの法則の内容として正しいのは？",
+"c": [
+"ΔH の合計は最初と最後の状態だけで決まり、道すじに関係しない",
+"反応の速さは温度で決まる",
+"発熱反応は必ず速く進む",
+"ΔH は触媒によって変わる"
+],
+"e": "総熱量保存の法則ともいいます。",
+"s": "理論化学／ヘスの法則（式の足し引き・生成と燃焼）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/h5"
+},
+{
+"q": "結合エネルギーから反応の ΔH を求める式は？",
+"c": [
+"ΔH＝Σ(反応物の結合E)－Σ(生成物の結合E)",
+"ΔH＝Σ(生成物の結合E)－Σ(反応物の結合E)",
+"ΔH＝Σ(反応物の結合E)＋Σ(生成物の結合E)",
+"ΔH＝Σ(生成物の結合E)÷2"
+],
+"e": "反応物をばらす（＋）、生成物をつくる（－）。旧い式と逆。",
+"s": "理論化学／結合エネルギーと反応エンタルピー",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/h6"
+},
+{
+"q": "化学反応に伴って光が出る現象を何という？",
+"c": [
+"化学発光",
+"光触媒",
+"光合成",
+"光化学反応"
+],
+"e": "ルミノール反応・黄リンの燐光など。",
+"s": "理論化学／化学反応と光",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/h7"
+},
+{
+"q": "ΔH の正しい表し方は？",
+"c": [
+"H(生成物) － H(反応物)",
+"H(反応物) － H(生成物)",
+"H(生成物) ＋ H(反応物)",
+"H(反応物) ÷ H(生成物)"
+],
+"e": "「後 － 前」。Δ は変化した量。",
+"s": "理論化学／エンタルピーの基礎（ΔH の符号）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/h1"
+},
+{
+"q": "【重要】熱化学反応式で「多量の水」を表す記号は？",
+"c": [
+"aq",
+"(液)",
+"$\\mathrm{H_{2}O}$",
+"(水)"
+],
+"e": "aq は aqua（アクア）、水の意味。NaClaq は塩化ナトリウム水溶液。",
+"s": "理論化学／反応エンタルピーの種類と熱化学反応式",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/h2"
+},
+{
+"q": "生成エンタルピーから反応の ΔH を求める式は？",
+"c": [
+"ΔH＝Σ(生成物)－Σ(反応物)",
+"ΔH＝Σ(反応物)－Σ(生成物)",
+"ΔH＝Σ(生成物)＋Σ(反応物)",
+"ΔH＝Σ(反応物)÷Σ(生成物)"
+],
+"e": "燃焼エンタルピーや結合エネルギーの場合は逆（反応物－生成物）。",
+"s": "理論化学／ヘスの法則（式の足し引き・生成と燃焼）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/h5"
+}
+]
+},
+{
+"n": 7,
+"ch": 1,
+"t": "電池と電気分解",
+"sub": "イオン化傾向・電池・鉛蓄電池・燃料電池・電気分解・ファラデー",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/e1",
+"ln": "理論化学・電池と電気分解",
+"groups": [
+{
+"name": "金属のイオン化傾向と反応性",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/e1",
+"pts": [
+"金属が水や水溶液中で陽イオンになろうとする性質を{{イオン化傾向}}という。",
+"イオン化傾向の大きい順に金属を並べたものを{{イオン化列}}という。"
+]
+},
+{
+"name": "電池のしくみ・ボルタ電池・ダニエル電池",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/e2",
+"pts": [
+"2種類の金属を電解質水溶液に入れて導線でつなぐと{{電池}}ができる。",
+"電池で電子を出す極を{{負極}}、電子を受け取る極を{{正極}}という。"
+]
+},
+{
+"name": "鉛蓄電池（充電できる電池）",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/e3",
+"pts": [
+"充電してくり返し使える電池を{{二次電池}}という。"
+]
+},
+{
+"name": "燃料電池",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/e4",
+"pts": [
+"燃料の燃焼で出るエネルギーを、熱ではなく直接{{電気エネルギー}}として取り出す電池を燃料電池という。"
+]
+},
+{
+"name": "電気分解（陽極・陰極の反応）",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/e5",
+"pts": [
+"電気エネルギーで、自然には起こらない酸化還元反応を起こすことを{{電気分解}}という。",
+"電源の正極につないだ電極を{{陽極}}、負極につないだ電極を{{陰極}}という。"
+]
+},
+{
+"name": "電気分解の利用（電解精錬・NaOH・Al）",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/e6",
+"pts": [
+"電気分解で不純物をふくむ金属から純度の高い金属を得ることを{{電解精錬}}という。",
+"銅の電解精錬では、陽極に{{粗銅}}、陰極に{{純銅}}を使い、{{硫酸銅(Ⅱ)}}水溶液を電気分解する。"
+]
+},
+{
+"name": "ファラデーの法則（電気分解の計算）",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/e7",
+"pts": [
+"電気分解で変化する物質の量は流れた電気量に比例する。これを{{ファラデーの法則}}という。",
+"電子 1 個の電気量 $1.602\\times10^{-19}$ C を{{電気素量}}という。"
+]
+}
+],
+"qs": [
+{
+"q": "金属が水溶液中で陽イオンになろうとする性質を何という？",
+"c": [
+"イオン化傾向",
+"電気陰性度",
+"イオン化エネルギー",
+"電子親和力"
+],
+"e": "左ほど陽イオンになりやすい（電子を手ばなしやすい）。",
+"s": "理論化学／金属のイオン化傾向と反応性",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/e1"
+},
+{
+"q": "電池で、電子を導線へ送り出す極を何という？",
+"c": [
+"負極",
+"正極",
+"陽極",
+"陰極"
+],
+"e": "負極は電子の「出発駅」。酸化が起こる。",
+"s": "理論化学／電池のしくみ・ボルタ電池・ダニエル電池",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/e2"
+},
+{
+"q": "充電してくり返し使える電池を何という？",
+"c": [
+"二次電池",
+"一次電池",
+"燃料電池",
+"太陽電池"
+],
+"e": "鉛蓄電池・リチウムイオン電池。",
+"s": "理論化学／鉛蓄電池（充電できる電池）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/e3"
+},
+{
+"q": "燃料電池の全体の反応は？",
+"c": [
+"2$\\mathrm{H_{2} }$ ＋ $\\mathrm{O_{2} }$ → 2$\\mathrm{H_{2}O}$",
+"2$\\mathrm{H_{2}O}$ → 2$\\mathrm{H_{2} }$ ＋ $\\mathrm{O_{2} }$",
+"$\\mathrm{H_{2} }$ ＋ $\\mathrm{Cl_{2} }$ → 2HCl",
+"$\\mathrm{CH_{4} }$ ＋ 2$\\mathrm{O_{2} }$ → $\\mathrm{CO_{2} }$ ＋ 2$\\mathrm{H_{2}O}$"
+],
+"e": "水の電気分解の逆。",
+"s": "理論化学／燃料電池",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/e4"
+},
+{
+"q": "電気分解で、電源の正極につないだ電極を何という？",
+"c": [
+"陽極",
+"陰極",
+"正極",
+"負極"
+],
+"e": "電気分解では「陽極・陰極」とよぶ。",
+"s": "理論化学／電気分解（陽極・陰極の反応）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/e5"
+},
+{
+"q": "電気分解で純度の高い金属を得る方法を何という？",
+"c": [
+"電解精錬",
+"融解塩電解",
+"イオン交換膜法",
+"中和滴定"
+],
+"e": "銅の精製に使う。",
+"s": "理論化学／電気分解の利用（電解精錬・NaOH・Al）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/e6"
+},
+{
+"q": "電子 1 個の電気量 $1.602\\times10^{-19}$ C を何という？",
+"c": [
+"電気素量",
+"ファラデー定数",
+"アボガドロ定数",
+"気体定数"
+],
+"e": "電子 1 mol 分（×$6.022\\times10^{23}$）がファラデー定数。",
+"s": "理論化学／ファラデーの法則（電気分解の計算）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/e7"
+},
+{
+"q": "イオン化列で正しい順（大きい順）は？",
+"c": [
+"K ＞ Na ＞ Mg ＞ Zn ＞ Cu ＞ Ag",
+"Na ＞ K ＞ Mg ＞ Cu ＞ Zn ＞ Ag",
+"K ＞ Mg ＞ Na ＞ Zn ＞ Ag ＞ Cu",
+"Zn ＞ K ＞ Na ＞ Mg ＞ Cu ＞ Ag"
+],
+"e": "ゴロ「理科バカな　まああてにすな　ひどすぎる借金」。",
+"s": "理論化学／金属のイオン化傾向と反応性",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/e1"
+}
+]
+},
+{
+"n": 8,
+"ch": 1,
+"t": "化学平衡",
+"sub": "平衡定数・ルシャトリエ・電離平衡・塩の加水分解・緩衝液・溶解度積",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/c1",
+"ln": "理論化学・化学平衡",
+"groups": [
+{
+"name": "可逆反応と平衡状態",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/c1",
+"pts": [
+"条件によって正反応・逆反応のどちらにも進む反応を{{可逆}}反応という。",
+"可逆反応は記号 {{⇄}} で表す。"
+]
+},
+{
+"name": "平衡定数と平衡の計算",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/c2",
+"pts": [
+"aA ＋ bB ⇄ cC ＋ dD の平衡定数 K ＝ {{[C]ᶜ[D]ᵈ}} ／ {{[A]ᵃ[B]ᵇ}}",
+"平衡状態で K が一定になることを{{化学平衡の法則}}（質量作用の法則）という。"
+]
+},
+{
+"name": "ルシャトリエの原理（平衡の移動）",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/c5",
+"pts": [
+"平衡状態で条件を変えると、その影響を{{やわらげる}}向きに平衡が移動する。これを{{ルシャトリエ}}の原理という。",
+"平衡を支配する条件は、{{濃度}}・{{圧力}}・{{温度}}。"
+]
+},
+{
+"name": "電離平衡・水のイオン積・pH",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/c6",
+"pts": [
+"弱電解質が水溶液中で一部電離して成り立つ平衡を{{電離平衡}}という。",
+"電離平衡の平衡定数を{{電離定数}}という。"
+]
+},
+{
+"name": "弱酸・弱塩基の電離定数と pH",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/c7",
+"pts": [
+"Ka ＝ cα²／(1－α)。α が小さいとき 1－α≒1 として Ka ＝ {{cα²}}",
+"α ＝ {{√(Ka/c)}}"
+]
+},
+{
+"name": "塩の液性と加水分解",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/c8",
+"pts": [
+"弱酸の塩に強酸を加えると、{{弱酸}}が遊離する。",
+"強酸と強塩基の塩の水溶液は{{中}}性。"
+]
+},
+{
+"name": "緩衝液",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/c9",
+"pts": [
+"弱酸とその塩の混合水溶液は、少量の酸や塩基を加えても pH がほとんど変わらない。この作用を{{緩衝作用}}という。",
+"緩衝作用をもつ水溶液を{{緩衝液}}という。"
+]
+},
+{
+"name": "溶解度積と沈殿",
+"url": "https://realizefield.github.io/r-kagaku-riron/#study/c10",
+"pts": [
+"飽和水溶液で、固体の溶解と析出がつり合った状態を{{溶解平衡}}という。",
+"同じイオンを加えると溶解平衡が移動して沈殿ができる。これを{{共通イオン効果}}という。"
+]
+}
+],
+"qs": [
+{
+"q": "正反応・逆反応のどちらにも進む反応を何という？",
+"c": [
+"可逆反応",
+"不可逆反応",
+"中和反応",
+"連鎖反応"
+],
+"e": "⇄ で表す。例：$\\mathrm{H_{2} }$ ＋ $\\mathrm{I_{2} }$ ⇄ 2HI。",
+"s": "理論化学／可逆反応と平衡状態",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/c1"
+},
+{
+"q": "$\\mathrm{H_{2} }$ ＋ $\\mathrm{I_{2} }$ ⇄ 2HI の平衡定数 K の式は？",
+"c": [
+"$K=\\dfrac{[\\mathrm{HI}]^2}{[\\mathrm{H_2}][\\mathrm{I_2}]}$",
+"$K=\\dfrac{[\\mathrm{H_2}][\\mathrm{I_2}]}{[\\mathrm{HI}]^2}$",
+"$K=\\dfrac{2[\\mathrm{HI}]}{[\\mathrm{H_2}][\\mathrm{I_2}]}$",
+"$K=\\dfrac{[\\mathrm{HI}]}{[\\mathrm{H_2}][\\mathrm{I_2}]}$"
+],
+"e": "生成物が分子、反応物が分母。係数 2 は指数にする（2倍ではない）。",
+"s": "理論化学／平衡定数と平衡の計算",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/c2"
+},
+{
+"q": "ルシャトリエの原理とは？",
+"c": [
+"条件を変えると、その変化をやわらげる向きに平衡が移動する",
+"条件を変えると、その変化を強める向きに平衡が移動する",
+"条件を変えても平衡は移動しない",
+"温度を変えたときだけ平衡が移動する"
+],
+"e": "たとえ：おしくらまんじゅう。押されたら押し返す。",
+"s": "理論化学／ルシャトリエの原理（平衡の移動）",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/c5"
+},
+{
+"q": "弱電解質が一部だけ電離して成り立つ平衡を何という？",
+"c": [
+"電離平衡",
+"溶解平衡",
+"化学平衡の法則",
+"中和"
+],
+"e": "強電解質はほぼ 100％ 電離するので平衡にならない。",
+"s": "理論化学／電離平衡・水のイオン積・pH",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/c6"
+},
+{
+"q": "濃度 c、電離度 α の酢酸。平衡時の [$\\mathrm{CH_{3}COOH}$]・[$\\mathrm{CH_{3}COO^{-} }$]・[$\\mathrm{H^{+} }$] は？",
+"c": [
+"c(1－α)、cα、cα",
+"cα、c(1－α)、c(1－α)",
+"c、cα、cα",
+"c(1－α)、cα、2cα"
+],
+"e": "電離した cα だけ酢酸がへり、同じだけ $\\mathrm{CH_{3}COO^{-} }$ と $\\mathrm{H^{+} }$ ができる。",
+"s": "理論化学／弱酸・弱塩基の電離定数と pH",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/c7"
+},
+{
+"q": "弱酸の塩に強酸を加えると何が起こる？",
+"c": [
+"弱酸が追い出される（弱酸遊離）",
+"強酸が追い出される",
+"何も起こらない",
+"塩が沈殿する"
+],
+"e": "強酸はイオンで安定、弱酸は分子で安定。弱酸の塩 ＋ 強酸 → 強酸の塩 ＋ 弱酸。",
+"s": "理論化学／塩の液性と加水分解",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/c8"
+},
+{
+"q": "少量の酸や塩基を加えても pH がほとんど変わらないはたらきを何という？",
+"c": [
+"緩衝作用",
+"加水分解",
+"中和",
+"電離"
+],
+"e": "その液を緩衝液という。",
+"s": "理論化学／緩衝液",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/c9"
+},
+{
+"q": "飽和水溶液で、固体の溶解と析出がつり合った状態を何という？",
+"c": [
+"溶解平衡",
+"電離平衡",
+"化学平衡の法則",
+"中和"
+],
+"e": "NaCl(固) ⇄ $\\mathrm{Na^{+} }$ ＋ $\\mathrm{Cl^{-} }$ など。",
+"s": "理論化学／溶解度積と沈殿",
+"l": "https://realizefield.github.io/r-kagaku-riron/#study/c10"
+}
+]
+},
+{
+"n": 9,
+"ch": 2,
+"t": "水素・希ガス・ハロゲン",
+"sub": "水素・希ガス・ハロゲン",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u1",
+"ln": "無機化学・水素・希ガス・ハロゲン",
+"groups": [
+{
+"name": "重要ポイント（★★★）",
+"url": "https://realizefield.github.io/h-kagaku-muki/#study/u1",
+"pts": [
+"ハロゲン単体の酸化力は {{F₂＞Cl₂＞Br₂＞I₂}}（原子番号が小さいほど強い）。",
+"常温で液体の非金属単体は{{臭素Br₂}}のみ。金属単体で常温で液体なのは{{水銀Hg}}のみ。",
+"単体の状態と色：F₂は{{気体・淡黄}}、Cl₂は{{気体・黄緑}}、Br₂は{{液体・赤褐}}、I₂は{{固体・黒紫}}。",
+"ハロゲン化水素のうち、水溶液が弱酸なのは{{HF}}だけ。HCl・HBr・HIは{{強酸}}。",
+"フッ化水素酸はガラス（{{SiO₂}}）を溶かすので、{{ポリエチレン}}の容器に保存する。SiO₂ ＋ 6HF → {{H₂SiF₆}} ＋ 2H₂O",
+"ハロゲン化銀のうち水に溶けるのは{{AgF}}だけ。AgClは{{白}}、AgBrは{{淡黄}}、AgIは{{黄}}の沈殿。",
+"AgCl・AgBr・AgIには{{感光性}}があり、光で{{黒色の銀Ag}}が遊離する。AgFに感光性は{{ない}}。",
+"塩素の実験室的製法：MnO₂ ＋ {{4HCl}} → MnCl₂ ＋ {{Cl₂}} ＋ 2H₂O（{{加熱}}が必要）。MnO₂は{{酸化剤}}。",
+"塩素の精製：洗気びんに{{水}}（HCl除去）→{{濃硫酸}}（水蒸気除去）の順に通し、{{下方置換}}で捕集する。",
+"フッ化水素の製法：CaF₂ ＋ {{H₂SO₄}} → CaSO₄ ＋ {{2HF}}（蛍石に濃硫酸を加えて加熱）。",
+"酸化力の強いハロゲンが、弱いハロゲンの化合物から単体を追い出す：2KBr ＋ Cl₂ → 2KCl ＋ {{Br₂}}（赤褐色）。KCl ＋ Br₂ → {{反応しない}}。",
+"水素の工業的製法①：赤熱した{{コークス}}に水蒸気。C ＋ H₂O → {{CO}} ＋ H₂（混合気体は{{水性ガス}}）"
+]
+}
+],
+"qs": [
+{
+"q": "ハロゲン単体の酸化力の強さの順として正しいものは？",
+"c": [
+"F₂＞Cl₂＞Br₂＞I₂",
+"I₂＞Br₂＞Cl₂＞F₂",
+"Cl₂＞F₂＞Br₂＞I₂",
+"Br₂＞Cl₂＞F₂＞I₂"
+],
+"e": "原子番号が小さいほど原子半径が小さく、電子を取り込む力が強いので酸化力が大きくなります。",
+"s": "無機化学／水素・希ガス・ハロゲン",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u1"
+},
+{
+"q": "AgF・AgCl・AgBr・AgIのうち、水に溶けるのはどれ？",
+"c": [
+"AgF",
+"AgCl",
+"AgBr",
+"AgI"
+],
+"e": "AgFだけが水に溶けます（感光性もなし）。AgCl白・AgBr淡黄・AgI黄は沈殿します。",
+"s": "無機化学／水素・希ガス・ハロゲン",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u1"
+},
+{
+"q": "塩素を実験室で作る反応はどれ？",
+"c": [
+"MnO₂ ＋ 4HCl → MnCl₂ ＋ Cl₂ ＋ 2H₂O",
+"NaCl ＋ H₂SO₄ → NaHSO₄ ＋ HCl",
+"CaF₂ ＋ H₂SO₄ → CaSO₄ ＋ 2HF",
+"2KBr ＋ Cl₂ → 2KCl ＋ Br₂"
+],
+"e": "酸化マンガン(Ⅳ)に濃塩酸を加えて加熱します。MnO₂は酸化剤です。",
+"s": "無機化学／水素・希ガス・ハロゲン",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u1"
+},
+{
+"q": "トイレ用洗剤（塩酸を含む酸性タイプ）と、次亜塩素酸ナトリウムを含むタイプを混ぜると、なぜ危険ですか？",
+"c": [
+"有毒な塩素が発生するから",
+"水素が発生して爆発するから",
+"塩化水素が空気中に出て燃えるから",
+"酸素が発生して火災になるから"
+],
+"e": "NaClO ＋ 2HCl → NaCl ＋ H₂O ＋ Cl₂ の反応で、有毒な塩素Cl₂が発生します。「まぜるな危険」です。",
+"s": "無機化学／水素・希ガス・ハロゲン",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u1"
+},
+{
+"q": "フッ化水素酸（HF）がガラスを溶かす反応式は？",
+"c": [
+"SiO₂ ＋ 6HF → H₂SiF₆ ＋ 2H₂O",
+"SiO₂ ＋ 4HF → SiF₄ ＋ H₂",
+"SiO₂ ＋ 2HF → SiH₂ ＋ F₂O",
+"SiO₂ ＋ 6HF → SiF₆ ＋ 3H₂O"
+],
+"e": "ガラスの主成分SiO₂がHFに溶けて、ヘキサフルオロケイ酸H₂SiF₆と水ができます。",
+"s": "無機化学／水素・希ガス・ハロゲン",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u1"
+},
+{
+"q": "HFの保存容器として正しいのは？",
+"c": [
+"ポリエチレンの容器",
+"ガラスびん",
+"ガラスのスポイト付きびん",
+"ガラス製の試験管"
+],
+"e": "HFはガラス（SiO₂）を溶かすので、ポリエチレンなどの容器に入れて保存します。",
+"s": "無機化学／水素・希ガス・ハロゲン",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u1"
+},
+{
+"q": "KBr水溶液に塩素水を加えたとき、起こる変化は？",
+"c": [
+"赤褐色の臭素が遊離する",
+"黒紫色のヨウ素が遊離する",
+"反応しない",
+"白色沈殿が生じる"
+],
+"e": "酸化力 Cl₂＞Br₂ なので、2KBr ＋ Cl₂ → 2KCl ＋ Br₂ と進みます。",
+"s": "無機化学／水素・希ガス・ハロゲン",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u1"
+},
+{
+"q": "酸性タイプと次亜塩素酸ナトリウムタイプの洗剤を混ぜたときの反応式は？",
+"c": [
+"NaClO ＋ 2HCl → NaCl ＋ H₂O ＋ Cl₂",
+"NaClO ＋ HCl → NaCl ＋ HClO",
+"NaClO ＋ 2HCl → NaCl ＋ H₂ ＋ Cl₂O",
+"2NaClO ＋ HCl → 2NaCl ＋ H₂O ＋ O₂"
+],
+"e": "次亜塩素酸イオンClO⁻が塩化物イオンCl⁻と酸性で反応して、Cl₂が出ます。",
+"s": "無機化学／水素・希ガス・ハロゲン",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u1"
+}
+]
+},
+{
+"n": 10,
+"ch": 2,
+"t": "酸素・硫黄",
+"sub": "酸素・硫黄",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u2",
+"ln": "無機化学・酸素・硫黄",
+"groups": [
+{
+"name": "重要ポイント（★★★）",
+"url": "https://realizefield.github.io/h-kagaku-muki/#study/u2",
+"pts": [
+"硫酸の工業的製法は{{接触法}}。S → SO₂ → {{SO₃}}（触媒{{V₂O₅（酸化バナジウム(Ⅴ)）}}）→{{発煙硫酸}}→希硫酸でうすめて濃硫酸。",
+"濃硫酸の性質は{{吸湿性}}・{{脱水作用}}・{{不揮発性}}、そして熱濃硫酸は{{酸化作用}}がある。希硫酸は{{強酸}}。",
+"濃硫酸の希釈は、{{多量の水}}に濃硫酸を{{少しずつ}}かき混ぜながら加える。",
+"二酸化硫黄SO₂は{{無色・刺激臭}}の有毒な気体。水に溶けて{{亜硫酸H₂SO₃}}（弱酸性）となり、{{還元}}性があるので漂白に使う。",
+"SO₂の製法：Cu ＋ 2H₂SO₄（熱濃） → CuSO₄ ＋ {{SO₂}} ＋ 2H₂O、または Na₂SO₃ ＋ H₂SO₄ → Na₂SO₄ ＋ {{SO₂}} ＋ H₂O（{{弱酸遊離}}）。",
+"硫化水素H₂Sは{{無色・腐卵臭}}の有毒な気体で{{還元}}性が強い。FeS ＋ H₂SO₄ → FeSO₄ ＋ {{H₂S}}（{{キップ}}の装置）。",
+"2H₂S ＋ SO₂ → {{3S}} ＋ 2H₂O（SO₂は{{酸化剤}}、H₂Sは{{還元剤}}）。",
+"オゾンは酸素の{{同素体}}。3O₂ → {{2O₃}}（酸素中の{{無声放電}}や紫外線）。{{淡青}}色・特異臭で{{酸化}}作用が強い。",
+"硫黄の同素体は{{斜方硫黄}}（常温で安定）・{{単斜硫黄}}（針状）・{{ゴム状硫黄}}（無定形でCS₂に溶けない）。S₈の環状分子は{{8}}原子。"
+]
+}
+],
+"qs": [
+{
+"q": "NaClに濃硫酸を加えて加熱するとHClが発生する。関係の深い性質は？",
+"c": [
+"不揮発性",
+"酸化作用",
+"脱水作用",
+"吸湿性"
+],
+"e": "揮発性の酸の塩に、不揮発性の酸を加えると揮発性の酸(HCl)が出ます。",
+"s": "無機化学／酸素・硫黄",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u2"
+},
+{
+"q": "H₂SとSO₂を反応させたとき、SO₂のはたらきは？",
+"c": [
+"酸化剤",
+"還元剤",
+"触媒",
+"中和剤"
+],
+"e": "2H₂S ＋ SO₂ → 3S ＋ 2H₂O。SO₂のSは＋4→0に還元されるので酸化剤です。",
+"s": "無機化学／酸素・硫黄",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u2"
+},
+{
+"q": "硫化水素の発生に使う組み合わせは？",
+"c": [
+"FeS ＋ 希硫酸",
+"Na₂SO₃ ＋ 希硫酸",
+"Cu ＋ 熱濃硫酸",
+"CaCO₃ ＋ 希塩酸"
+],
+"e": "弱酸の塩(FeS)に強酸を加える弱酸遊離。キップの装置を使います。",
+"s": "無機化学／酸素・硫黄",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u2"
+},
+{
+"q": "オゾンについて正しいものは？",
+"c": [
+"酸素の同素体で酸化作用が強い",
+"酸素の同位体である",
+"還元作用が強い",
+"無色・無臭"
+],
+"e": "3O₂ → 2O₃。淡青色で特異臭があり、KI水溶液からI₂を遊離させます。",
+"s": "無機化学／酸素・硫黄",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u2"
+},
+{
+"q": "SO₃を濃硫酸に吸収させてできるものは？",
+"c": [
+"発煙硫酸",
+"希硫酸",
+"亜硫酸",
+"硫化水素"
+],
+"e": "SO₃を濃硫酸に吸収させたものが発煙硫酸です。これを希硫酸でうすめて濃硫酸をつくります。",
+"s": "無機化学／酸素・硫黄",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u2"
+},
+{
+"q": "接触法で、触媒に入る前に除じん室や洗浄塔・乾燥塔を通すのはなぜ？",
+"c": [
+"ほこりや水分を除いて、触媒のはたらきを守るため",
+"SO₂を冷やして液体にするため",
+"SO₂をSO₃に変えるため",
+"酸素を取り除くため"
+],
+"e": "燃焼炉から出る気体には、ほこりや水蒸気がまじっています。除じん室・洗浄塔・乾燥塔（濃硫酸）で取りのぞいてから、触媒（V₂O₅）に通します。",
+"s": "無機化学／酸素・硫黄",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u2"
+}
+]
+},
+{
+"n": 11,
+"ch": 2,
+"t": "窒素・リン",
+"sub": "窒素・リン",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u3",
+"ln": "無機化学・窒素・リン",
+"groups": [
+{
+"name": "重要ポイント（★★★）",
+"url": "https://realizefield.github.io/h-kagaku-muki/#study/u3",
+"pts": [
+"アンモニアNH₃は{{刺激臭}}の無色の気体。空気より{{軽く}}、水に非常によく溶けるので{{上方置換}}で捕集。水溶液は{{弱塩基性}}。",
+"NH₃の検出：{{濃塩酸}}を近づけると{{NH₄Cl}}の{{白煙}}ができる。NH₃ ＋ HCl → NH₄Cl",
+"NH₃の実験室的製法：2NH₄Cl ＋ {{Ca(OH)₂}} → CaCl₂ ＋ 2H₂O ＋ {{2NH₃}}（加熱）。",
+"NH₃の工業的製法は{{ハーバー・ボッシュ}}法。N₂ ＋ 3H₂ → {{2NH₃}}（触媒{{Fe₃O₄}}）。",
+"NH₃の乾燥に使えるのは{{ソーダ石灰（生石灰）}}。{{濃硫酸・十酸化四リン・塩化カルシウム}}は使えない。",
+"NOは{{無色}}で水に溶けにくく{{水上置換}}。空気中ですぐ酸化されて{{赤褐}}色の{{NO₂}}になる。2NO ＋ O₂ → 2NO₂",
+"NO₂は{{赤褐}}色・刺激臭で水に溶けやすく{{下方置換}}。3NO₂ ＋ H₂O → 2HNO₃ ＋ {{NO}}",
+"Cu ＋ 希硝酸：3Cu ＋ 8HNO₃ → 3Cu(NO₃)₂ ＋ {{2NO}} ＋ 4H₂O",
+"Cu ＋ 濃硝酸：Cu ＋ 4HNO₃ → Cu(NO₃)₂ ＋ {{2NO₂}} ＋ 2H₂O",
+"濃硝酸にFe・Ni・Al・Cr・Coを入れると、緻密な酸化被膜で溶けなくなる。この状態を{{不動態}}という。",
+"硝酸の工業的製法は{{オストワルト}}法。4NH₃ ＋ 5O₂ → {{4NO}} ＋ 6H₂O（触媒{{Pt（白金）}}）。"
+]
+}
+],
+"qs": [
+{
+"q": "アンモニアの検出法は？",
+"c": [
+"濃塩酸を近づけると白煙",
+"ヨウ化カリウムデンプン紙が青変",
+"石灰水が白濁",
+"硝酸銀水溶液で沈殿"
+],
+"e": "NH₃ ＋ HCl → NH₄Cl の白煙。",
+"s": "無機化学／窒素・リン",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u3"
+},
+{
+"q": "NH₃の実験室的製法は？",
+"c": [
+"NH₄Cl ＋ Ca(OH)₂ を加熱",
+"N₂ ＋ 3H₂（Fe₃O₄触媒）",
+"NH₄NO₂の加熱",
+"Cu ＋ 希硝酸"
+],
+"e": "2NH₄Cl ＋ Ca(OH)₂ → CaCl₂ ＋ 2H₂O ＋ 2NH₃。N₂＋3H₂はハーバー・ボッシュ法（工業的）。",
+"s": "無機化学／窒素・リン",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u3"
+},
+{
+"q": "銅と希硝酸で発生する気体と、その色は？",
+"c": [
+"NO・無色",
+"NO₂・赤褐色",
+"NO・赤褐色",
+"NO₂・無色"
+],
+"e": "希硝酸ならNO（無色）、濃硝酸ならNO₂（赤褐色）。",
+"s": "無機化学／窒素・リン",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u3"
+},
+{
+"q": "NO₂を水に溶かしたときの反応式は？",
+"c": [
+"3NO₂ ＋ H₂O → 2HNO₃ ＋ NO",
+"2NO₂ ＋ H₂O → 2HNO₂",
+"NO₂ ＋ H₂O → HNO₃ ＋ N₂",
+"2NO ＋ O₂ → 2NO₂"
+],
+"e": "オストワルト法の最終段階。生じたNOは回収して再利用します。",
+"s": "無機化学／窒素・リン",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u3"
+},
+{
+"q": "濃硝酸中で不動態になる金属の組み合わせは？",
+"c": [
+"Fe・Ni・Al",
+"Cu・Ag・Hg",
+"Zn・Mg・Ca",
+"Pt・Au・Ag"
+],
+"e": "手にある黒いコーラ：Fe・Ni・Al・Cr・Co。緻密な酸化被膜ができます。",
+"s": "無機化学／窒素・リン",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u3"
+},
+{
+"q": "硝酸の工業的製法（オストワルト法）で、最初の反応の触媒は？",
+"c": [
+"Pt",
+"Fe₃O₄",
+"V₂O₅",
+"MnO₂"
+],
+"e": "4NH₃ ＋ 5O₂ → 4NO ＋ 6H₂O（約800℃、Pt触媒）。",
+"s": "無機化学／窒素・リン",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u3"
+},
+{
+"q": "オストワルト法をまとめた反応式は？",
+"c": [
+"NH₃ ＋ 2O₂ → HNO₃ ＋ H₂O",
+"N₂ ＋ 3H₂ → 2NH₃",
+"4NH₃ ＋ 5O₂ → 4NO ＋ 6H₂O",
+"2NO ＋ O₂ → 2NO₂"
+],
+"e": "3段階を足し合わせると NH₃ ＋ 2O₂ → HNO₃ ＋ H₂O。",
+"s": "無機化学／窒素・リン",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u3"
+},
+{
+"q": "濃硝酸を褐色びんに入れる理由は？",
+"c": [
+"光で分解してNO₂とO₂を生じるから",
+"空気中の水分を吸うから",
+"ガラスを侵すから",
+"不動態になるから"
+],
+"e": "4HNO₃ → 4NO₂ ＋ 2H₂O ＋ O₂。",
+"s": "無機化学／窒素・リン",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u3"
+}
+]
+},
+{
+"n": 12,
+"ch": 2,
+"t": "炭素・ケイ素",
+"sub": "炭素・ケイ素",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u4",
+"ln": "無機化学・炭素・ケイ素",
+"groups": [
+{
+"name": "重要ポイント（★★★）",
+"url": "https://realizefield.github.io/h-kagaku-muki/#study/u4",
+"pts": [
+"炭素・ケイ素は{{14}}族の典型非金属元素で、価電子は{{4}}個。イオンに{{なりにくく}}、{{共有}}結合をつくりやすい。",
+"ダイヤモンドは{{正四面体}}形に結合した共有結合の結晶で、非常に硬く、電気を{{通さない}}。",
+"黒鉛は{{正六角形}}が平面に広がった層状構造で、やわらかく、電気を{{通す}}（価電子4個のうち1個が余るため）。",
+"COは無色無臭で{{有毒}}（赤血球と結合）、{{還元}}剤。水に溶けにくく{{水上置換}}で捕集。Fe₂O₃ ＋ {{3CO}} → 2Fe ＋ 3CO₂",
+"CO₂の実験室的製法：CaCO₃ ＋ {{2HCl}} → CaCl₂ ＋ H₂O ＋ {{CO₂}}。捕集は{{下方置換}}。工業的には石灰石を強熱する。",
+"CaCO₃に希硫酸が使えないのは、{{CaSO₄}}（難溶性）が表面を覆って反応が止まるから。",
+"石灰水にCO₂を通す：Ca(OH)₂ ＋ CO₂ → {{CaCO₃}}（白濁）→ さらにCO₂を通すと{{Ca(HCO₃)₂}}になり透明 → 加熱すると再び{{白濁}}。",
+"ケイ素Siの単体は天然に{{存在しない}}。ダイヤモンド型の共有結合結晶で{{半導体}}（LSI・太陽電池）。SiO₂ ＋ 2C → {{Si}} ＋ 2CO",
+"SiO₂は{{酸性酸化物}}。酸とは反応しないが、{{フッ化水素酸HF}}だけには溶ける。SiO₂ ＋ 6HF → {{H₂SiF₆}} ＋ 2H₂O"
+]
+}
+],
+"qs": [
+{
+"q": "電気をよく通す炭素の同素体は？",
+"c": [
+"黒鉛",
+"ダイヤモンド",
+"どちらも通さない",
+"どちらも通す"
+],
+"e": "黒鉛は4つの価電子のうち1つが余っているため電気を通します。",
+"s": "無機化学／炭素・ケイ素",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u4"
+},
+{
+"q": "石灰水にCO₂を通し続けたときの変化は？",
+"c": [
+"白濁 → 透明になる",
+"ずっと白濁したまま",
+"透明のまま変化なし",
+"青色になる"
+],
+"e": "CaCO₃（白濁）→ さらにCO₂でCa(HCO₃)₂（水に溶けて透明）。加熱すると再び白濁。",
+"s": "無機化学／炭素・ケイ素",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u4"
+},
+{
+"q": "石灰石に希硫酸でなく希塩酸を使う理由は？",
+"c": [
+"CaSO₄が表面を覆い反応が止まるから",
+"硫酸は揮発するから",
+"塩酸の方が安いから",
+"硫酸は還元剤だから"
+],
+"e": "難溶性のCaSO₄が石灰石の表面を覆ってしまいます。",
+"s": "無機化学／炭素・ケイ素",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u4"
+},
+{
+"q": "COの捕集法は？",
+"c": [
+"水上置換",
+"下方置換",
+"上方置換",
+"どれでもよい"
+],
+"e": "COは水に溶けにくく、空気とほぼ同じ重さ。水上置換で集めます。CO₂は下方置換。",
+"s": "無機化学／炭素・ケイ素",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u4"
+},
+{
+"q": "SiO₂と反応して溶かす酸は？",
+"c": [
+"フッ化水素酸",
+"塩酸",
+"硝酸",
+"硫酸"
+],
+"e": "SiO₂ ＋ 6HF → H₂SiF₆ ＋ 2H₂O。",
+"s": "無機化学／炭素・ケイ素",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u4"
+},
+{
+"q": "ケイ素の単体について誤っているものは？",
+"c": [
+"天然に単体として産出する",
+"ダイヤモンド型の共有結合の結晶",
+"半導体として使われる",
+"SiO₂をCで還元して得る"
+],
+"e": "ケイ素は天然にはSiO₂などの化合物として存在し、単体では産出しません。",
+"s": "無機化学／炭素・ケイ素",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u4"
+},
+{
+"q": "Na₂SiO₃（水ガラス）に塩酸を加えると生じるのは？",
+"c": [
+"ケイ酸H₂SiO₃",
+"SiO₂",
+"SiH₄",
+"Si"
+],
+"e": "弱酸遊離。ケイ酸を脱水したものがシリカゲル。",
+"s": "無機化学／炭素・ケイ素",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u4"
+},
+{
+"q": "COの製法で、ギ酸に濃硫酸を加えるときの濃硫酸のはたらきは？",
+"c": [
+"脱水作用",
+"酸化作用",
+"吸湿性",
+"不揮発性"
+],
+"e": "HCOOH → CO ＋ H₂O。ギ酸から水を奪います。",
+"s": "無機化学／炭素・ケイ素",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u4"
+}
+]
+},
+{
+"n": 13,
+"ch": 2,
+"t": "1族・2族（アルカリ金属・アルカリ土類金属）",
+"sub": "1族・2族（アルカリ金属・土類金属）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u5",
+"ln": "無機化学・1族・2族（アルカリ金属・アルカリ土類金属）",
+"groups": [
+{
+"name": "重要ポイント（★★★）",
+"url": "https://realizefield.github.io/h-kagaku-muki/#study/u5",
+"pts": [
+"アルカリ金属は{{Li・Na・K・Rb・Cs・Fr}}。価電子{{1}}個で{{1価の陽イオン}}になりやすい。",
+"アルカリ金属は原子番号が大きいほど、イオン化エネルギーが{{小さく}}なり、反応性が{{強く}}なる。イオン化エネルギーは {{K＜Na＜Li}}。",
+"アルカリ金属は水と激しく反応し{{H₂}}を発生する。2Na ＋ 2H₂O → {{2NaOH}} ＋ H₂。空気中の酸素や水と反応するので{{石油（灯油）}}中に保存。",
+"炎色反応：Liは{{赤}}、Naは{{黄}}、Kは{{赤紫}}、Cuは{{青緑}}、Caは{{橙赤}}、Srは{{紅（深赤）}}、Baは{{黄緑}}。",
+"NaOHは白色固体で強塩基。空気中の水分を吸って溶ける性質を{{潮解}}という。CO₂を吸収して{{Na₂CO₃}}になる。",
+"アンモニアソーダ法（ソルベー法）：NaCl ＋ NH₃ ＋ CO₂ ＋ H₂O → {{NaHCO₃}} ＋ NH₄Cl。溶解度が{{小さい}}NaHCO₃が沈殿する。",
+"アンモニアソーダ法の後半：2NaHCO₃ → {{Na₂CO₃}} ＋ H₂O ＋ {{CO₂}}（加熱）。CaCO₃ → CaO ＋ CO₂、CaO ＋ H₂O → Ca(OH)₂、2NH₄Cl ＋ Ca(OH)₂ → CaCl₂ ＋ 2H₂O ＋ {{2NH₃}}。",
+"Na₂CO₃・10H₂Oを空気中に置くと水和水を失い粉末になる現象を{{風解}}という。潮解は水分を吸って{{溶ける}}現象。",
+"2族は価電子{{2}}個で{{2価の陽イオン}}になりやすい。{{Ca・Sr・Ba・Ra}}をアルカリ土類金属といい、{{Be・Mg}}は含まない。",
+"石灰水（Ca(OH)₂水溶液）にCO₂：Ca(OH)₂ ＋ CO₂ → {{CaCO₃}}↓（白濁）。さらにCO₂で CaCO₃ ＋ CO₂ ＋ H₂O → {{Ca(HCO₃)₂}}（溶けて透明）。"
+]
+}
+],
+"qs": [
+{
+"q": "炎色反応で黄色を示す元素は？",
+"c": [
+"Na",
+"K",
+"Li",
+"Ba"
+],
+"e": "Li赤・Na黄・K赤紫・Cu青緑・Ca橙赤・Sr紅・Ba黄緑。",
+"s": "無機化学／1族・2族（アルカリ金属・土類金属）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u5"
+},
+{
+"q": "炎色反応が黄緑色の元素は？",
+"c": [
+"Ba",
+"Sr",
+"Ca",
+"Cu"
+],
+"e": "馬力＝Ba、黄緑色。Cuは青緑、Caは橙赤、Srは紅です。",
+"s": "無機化学／1族・2族（アルカリ金属・土類金属）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u5"
+},
+{
+"q": "アルカリ金属の単体の保存方法は？",
+"c": [
+"石油（灯油）中",
+"水中",
+"空気中",
+"エタノール中だけ"
+],
+"e": "水や酸素と反応しやすいので石油中に保存します。",
+"s": "無機化学／1族・2族（アルカリ金属・土類金属）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u5"
+},
+{
+"q": "アルカリ金属で、イオン化エネルギーが最も小さいのは？（Li・Na・Kのうち）",
+"c": [
+"K",
+"Na",
+"Li",
+"全部同じ"
+],
+"e": "原子番号が大きいほど最外殻電子が核から遠く、離れやすいのでイオン化エネルギーは小さくなります。",
+"s": "無機化学／1族・2族（アルカリ金属・土類金属）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u5"
+},
+{
+"q": "アンモニアソーダ法で、飽和食塩水にNH₃とCO₂を通したとき沈殿するのは？",
+"c": [
+"NaHCO₃",
+"Na₂CO₃",
+"NH₄Cl",
+"NaOH"
+],
+"e": "NaHCO₃は溶解度が小さいので沈殿します。これを加熱するとNa₂CO₃。",
+"s": "無機化学／1族・2族（アルカリ金属・土類金属）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u5"
+},
+{
+"q": "NaOHが空気中の水分を吸って溶ける現象は？",
+"c": [
+"潮解",
+"風解",
+"昇華",
+"凝固"
+],
+"e": "潮解。Na₂CO₃・10H₂Oが水和水を失って粉末になるのは風解です。",
+"s": "無機化学／1族・2族（アルカリ金属・土類金属）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u5"
+},
+{
+"q": "Na₂CO₃・10H₂Oを空気中に放置すると起こる現象は？",
+"c": [
+"風解",
+"潮解",
+"酸化",
+"昇華"
+],
+"e": "水和水の一部を失って Na₂CO₃・H₂O の白色粉末になります。",
+"s": "無機化学／1族・2族（アルカリ金属・土類金属）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u5"
+},
+{
+"q": "NaHCO₃を加熱したときに起こる変化は？",
+"c": [
+"Na₂CO₃・H₂O・CO₂に分解",
+"変化しない",
+"NaOHになる",
+"Naが遊離"
+],
+"e": "2NaHCO₃ → Na₂CO₃ ＋ H₂O ＋ CO₂。Na₂CO₃は加熱しても変化しません。",
+"s": "無機化学／1族・2族（アルカリ金属・土類金属）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u5"
+}
+]
+},
+{
+"n": 14,
+"ch": 2,
+"t": "金属イオンの沈殿と分離",
+"sub": "金属イオンの沈殿と分離",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u6",
+"ln": "無機化学・金属イオンの沈殿と分離",
+"groups": [
+{
+"name": "重要ポイント（★★★）",
+"url": "https://realizefield.github.io/h-kagaku-muki/#study/u6",
+"pts": [
+"SO₄²⁻と白色沈殿をつくるのは{{Ba²⁺・Ca²⁺・Pb²⁺}}。BaSO₄・CaSO₄・PbSO₄。",
+"CO₃²⁻と白色沈殿をつくるのは{{Ba²⁺・Ca²⁺}}。BaCO₃・CaCO₃。",
+"Cl⁻と白色沈殿をつくるのは{{Ag⁺・Pb²⁺・Hg₂²⁺}}。AgCl・PbCl₂・Hg₂Cl₂。",
+"PbCl₂は{{熱湯}}に溶ける。AgClとの区別に使う。",
+"H₂Sで沈殿する金属のうち、酸性でも沈殿するのは{{Sn・Pb・Cu・Hg・Ag}}、中性・塩基性でだけ沈殿するのは{{Zn・Fe・Ni}}。",
+"硫化物の色：FeS・NiS・PbS・CuS・HgS・Ag₂Sは{{黒}}、ZnSは{{白}}、SnSは{{褐}}、CdSは{{黄}}、MnSは{{淡赤}}。",
+"両性金属は{{Al・Zn・Sn・Pb}}。OH⁻で白色沈殿をつくり、過剰のNaOHで{{溶ける}}。例：Al(OH)₃ → {{[Al(OH)₄]⁻}}",
+"過剰のNH₃水に溶けて錯イオンになるのは{{Cu²⁺・Ag⁺・Zn²⁺}}。",
+"CrO₄²⁻との沈殿：Ag₂CrO₄は{{赤}}、BaCrO₄は{{黄}}、PbCrO₄は{{黄}}。"
+]
+}
+],
+"qs": [
+{
+"q": "SO₄²⁻と白色沈殿をつくるイオンの組み合わせは？",
+"c": [
+"Ba²⁺・Ca²⁺・Pb²⁺",
+"Ag⁺・Pb²⁺・Hg₂²⁺",
+"Cu²⁺・Zn²⁺",
+"Al³⁺・Fe³⁺"
+],
+"e": "バカな竜さん：Ba・Ca・Pb ＋ 硫酸イオン。",
+"s": "無機化学／金属イオンの沈殿と分離",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u6"
+},
+{
+"q": "Cl⁻と白色沈殿をつくるイオンの組み合わせは？",
+"c": [
+"Ag⁺・Pb²⁺・Hg₂²⁺",
+"Ba²⁺・Ca²⁺",
+"Cu²⁺・Zn²⁺",
+"Na⁺・K⁺"
+],
+"e": "AgCl・PbCl₂・Hg₂Cl₂。PbCl₂だけ熱湯に溶けます。",
+"s": "無機化学／金属イオンの沈殿と分離",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u6"
+},
+{
+"q": "AgClとPbCl₂を区別するのに使う方法は？",
+"c": [
+"熱湯に加える",
+"希硫酸を加える",
+"NaOHを加える",
+"炎色反応"
+],
+"e": "PbCl₂は熱湯に溶け、AgClは溶けません。",
+"s": "無機化学／金属イオンの沈殿と分離",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u6"
+},
+{
+"q": "硫化物のうち、白色の沈殿は？",
+"c": [
+"ZnS",
+"CuS",
+"FeS",
+"SnS"
+],
+"e": "ZnSだけ白。CuS・FeS・PbSなどは黒、SnSは褐、CdSは黄、MnSは淡赤。",
+"s": "無機化学／金属イオンの沈殿と分離",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u6"
+},
+{
+"q": "酸性でもH₂Sで沈殿する金属イオンは？",
+"c": [
+"Cu²⁺",
+"Zn²⁺",
+"Fe²⁺",
+"Ni²⁺"
+],
+"e": "酸性でも沈殿：Sn・Pb・Cu・Hg・Ag。Zn・Fe・Niは中性・塩基性でだけ沈殿。",
+"s": "無機化学／金属イオンの沈殿と分離",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u6"
+},
+{
+"q": "両性金属のイオンの組み合わせは？",
+"c": [
+"Al³⁺・Zn²⁺・Sn²⁺・Pb²⁺",
+"Cu²⁺・Ag⁺・Zn²⁺",
+"Fe²⁺・Fe³⁺",
+"Ba²⁺・Ca²⁺"
+],
+"e": "ああすんなりと両性に愛される：Al・Zn・Sn・Pb。過剰のNaOHで溶けます。",
+"s": "無機化学／金属イオンの沈殿と分離",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u6"
+},
+{
+"q": "過剰のNH₃水を加えると溶ける沈殿をつくるイオンは？",
+"c": [
+"Cu²⁺・Ag⁺・Zn²⁺",
+"Al³⁺・Fe³⁺",
+"Pb²⁺・Sn²⁺",
+"Ba²⁺・Ca²⁺"
+],
+"e": "アンモニアはどぎゃん：Cu・Ag・Zn。錯イオンになって溶けます。",
+"s": "無機化学／金属イオンの沈殿と分離",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u6"
+},
+{
+"q": "AgI（黄色沈殿）について正しいものは？",
+"c": [
+"NH₃水に溶けないが、Na₂S₂O₃水溶液には溶ける",
+"NH₃水にもNa₂S₂O₃にも溶けない",
+"NH₃水に溶ける",
+"水によく溶ける"
+],
+"e": "AgClとAgBrはNH₃水に溶けますが、AgIは溶けません。ただし3つともNa₂S₂O₃には溶けます。",
+"s": "無機化学／金属イオンの沈殿と分離",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u6"
+}
+]
+},
+{
+"n": 15,
+"ch": 2,
+"t": "遷移元素（Fe・Cu・Ag・Mn・Cr）",
+"sub": "遷移元素（Fe・Cu・Ag・Mn・Cr）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u7",
+"ln": "無機化学・遷移元素（Fe・Cu・Ag・Mn・Cr）",
+"groups": [
+{
+"name": "重要ポイント（★★★）",
+"url": "https://realizefield.github.io/h-kagaku-muki/#study/u7",
+"pts": [
+"Fe²⁺は{{淡緑}}色、Fe³⁺は{{黄褐}}色の水溶液。",
+"FeOは{{黒}}、Fe₂O₃は{{赤褐}}（ベンガラ）、Fe₃O₄は{{黒}}で強い磁性をもつ（{{四酸化三鉄}}）。",
+"Fe²⁺にK₃[Fe(CN)₆]（{{赤血カリ}}）を加えると{{濃青色}}沈殿（ターンブル青）。",
+"Fe³⁺にK₄[Fe(CN)₆]（{{黄血カリ}}）を加えると{{濃青色}}沈殿（ベルリンブルー）。KSCNを加えると{{血赤}}色になる。",
+"Cu²⁺は{{青}}色の水溶液。NaOHやNH₃水を加えると{{Cu(OH)₂}}の{{青白}}色沈殿。",
+"MnO₄⁻は{{赤紫}}色、Mn²⁺は{{淡赤}}色。酸性で MnO₄⁻ ＋ 8H⁺ ＋ 5e⁻ → {{Mn²⁺}} ＋ 4H₂O。",
+"CrO₄²⁻は{{黄}}色、Cr₂O₇²⁻は{{橙赤}}色。塩基を加えると{{黄}}、酸を加えると{{橙赤}}になる。",
+"酸性でCr₂O₇²⁻は強い酸化剤：Cr₂O₇²⁻ ＋ 14H⁺ ＋ 6e⁻ → {{2Cr³⁺}} ＋ 7H₂O（橙赤 → {{薄緑}}）。"
+]
+}
+],
+"qs": [
+{
+"q": "Fe³⁺の水溶液にKSCNを加えると？",
+"c": [
+"血赤色になる",
+"濃青色沈殿",
+"白色沈殿",
+"変化なし"
+],
+"e": "Fe³⁺ ＋ SCN⁻ → 血赤色。Fe²⁺では変化しません。",
+"s": "無機化学／遷移元素（Fe・Cu・Ag・Mn・Cr）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u7"
+},
+{
+"q": "Fe²⁺にK₃[Fe(CN)₆]を加えたときの変化は？",
+"c": [
+"濃青色沈殿",
+"血赤色",
+"白色沈殿",
+"変化なし"
+],
+"e": "ターンブル青。Fe³⁺にK₄[Fe(CN)₆]を加えるとベルリンブルー（どちらも濃青色）。",
+"s": "無機化学／遷移元素（Fe・Cu・Ag・Mn・Cr）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u7"
+},
+{
+"q": "Fe₃O₄について正しいものは？",
+"c": [
+"黒色で強い磁性をもつ",
+"赤褐色でベンガラと呼ばれる",
+"白色",
+"淡緑色"
+],
+"e": "Fe₃O₄は四酸化三鉄（磁鉄鉱・黒さび）。ベンガラはFe₂O₃。",
+"s": "無機化学／遷移元素（Fe・Cu・Ag・Mn・Cr）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u7"
+},
+{
+"q": "Cu(OH)₂の沈殿の色と、加熱後の物質は？",
+"c": [
+"青白色・CuO（黒）",
+"白色・CuO（黒）",
+"青白色・Cu₂O（赤）",
+"褐色・Ag₂O"
+],
+"e": "Cu(OH)₂（青白）→加熱→CuO（黒）＋H₂O。",
+"s": "無機化学／遷移元素（Fe・Cu・Ag・Mn・Cr）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u7"
+},
+{
+"q": "過剰のNH₃水で生じる[Cu(NH₃)₄]²⁺の色は？",
+"c": [
+"深青",
+"無色",
+"淡緑",
+"赤紫"
+],
+"e": "テトラアンミン銅(Ⅱ)イオンは深青色です。",
+"s": "無機化学／遷移元素（Fe・Cu・Ag・Mn・Cr）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u7"
+},
+{
+"q": "硫酸酸性でKMnO₄が酸化剤としてはたらくとき、赤紫色はどうなる？",
+"c": [
+"淡赤色（ほぼ無色）のMn²⁺になる",
+"黒色のMnO₂になる",
+"黄色になる",
+"変化しない"
+],
+"e": "酸性ではMnO₄⁻ → Mn²⁺。中性・塩基性ではMnO₂（黒）になります。",
+"s": "無機化学／遷移元素（Fe・Cu・Ag・Mn・Cr）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u7"
+},
+{
+"q": "K₂CrO₄水溶液に酸を加えると色はどう変わる？",
+"c": [
+"黄 → 橙赤",
+"橙赤 → 黄",
+"黄 → 緑",
+"無色 → 黄"
+],
+"e": "2CrO₄²⁻ ＋ 2H⁺ → Cr₂O₇²⁻ ＋ H₂O。塩基を加えると逆に黄色に戻ります。",
+"s": "無機化学／遷移元素（Fe・Cu・Ag・Mn・Cr）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u7"
+},
+{
+"q": "酸性でCr₂O₇²⁻が酸化剤としてはたらくと、何色の溶液になる？",
+"c": [
+"薄緑（Cr³⁺）",
+"黄（CrO₄²⁻）",
+"赤紫",
+"無色"
+],
+"e": "Cr₂O₇²⁻ ＋ 14H⁺ ＋ 6e⁻ → 2Cr³⁺ ＋ 7H₂O。橙赤 → 薄緑。",
+"s": "無機化学／遷移元素（Fe・Cu・Ag・Mn・Cr）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u7"
+}
+]
+},
+{
+"n": 16,
+"ch": 2,
+"t": "気体のまとめ（発生・捕集・乾燥）",
+"sub": "気体のまとめ（発生・捕集・乾燥）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u8",
+"ln": "無機化学・気体のまとめ（発生・捕集・乾燥）",
+"groups": [
+{
+"name": "重要ポイント（★★★）",
+"url": "https://realizefield.github.io/h-kagaku-muki/#study/u8",
+"pts": [
+"{{上方置換}}で捕集する気体は、空気より軽く水に溶けやすい{{NH₃}}。",
+"{{水上置換}}で捕集するのは、水に溶けにくい{{H₂・O₂・N₂・NO・CO}}。",
+"{{下方置換}}で捕集するのは、水に溶けやすく空気より重い{{Cl₂・HCl・SO₂・H₂S・NO₂}}（CO₂も下方置換）。",
+"NH₃を乾かせる乾燥剤は{{ソーダ石灰}}。{{濃硫酸・P₄O₁₀・CaCl₂}}は使えない。",
+"酸性の気体（Cl₂・HCl・SO₂・CO₂・NO₂など）に、{{ソーダ石灰（塩基性）}}は使えない。",
+"弱酸遊離：弱酸の塩 ＋ 強酸 → 弱酸。例：CaCO₃ ＋ HCl → {{CO₂}}、Na₂SO₃ ＋ H₂SO₄ → {{SO₂}}、FeS ＋ H₂SO₄ → {{H₂S}}。",
+"揮発性の酸の塩 ＋ 不揮発性の酸（濃硫酸）→ 揮発性の酸：NaCl → {{HCl}}、CaF₂ → {{HF}}。"
+]
+}
+],
+"qs": [
+{
+"q": "上方置換で捕集する気体は？",
+"c": [
+"NH₃",
+"Cl₂",
+"NO",
+"CO₂"
+],
+"e": "空気より軽く水に溶けやすいNH₃だけが上方置換です。",
+"s": "無機化学／気体のまとめ（発生・捕集・乾燥）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u8"
+},
+{
+"q": "下方置換で捕集する気体の組み合わせは？",
+"c": [
+"Cl₂・SO₂・NO₂",
+"H₂・O₂・NO",
+"NH₃・H₂",
+"N₂・CO"
+],
+"e": "水に溶けやすく空気より重い気体は下方置換。水に溶けにくいものは水上置換。",
+"s": "無機化学／気体のまとめ（発生・捕集・乾燥）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u8"
+},
+{
+"q": "弱酸遊離反応で発生する気体の組み合わせは？",
+"c": [
+"CO₂・SO₂・H₂S",
+"Cl₂・NO₂・NO",
+"H₂・O₂・N₂",
+"HCl・HF・HNO₃"
+],
+"e": "弱酸の塩 ＋ 強酸：CaCO₃→CO₂、Na₂SO₃→SO₂、FeS→H₂S。HCl・HFは揮発性の酸の遊離です。",
+"s": "無機化学／気体のまとめ（発生・捕集・乾燥）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u8"
+},
+{
+"q": "加熱が必要な発生法はどれ？",
+"c": [
+"MnO₂ ＋ 濃塩酸 → Cl₂",
+"FeS ＋ 希硫酸 → H₂S",
+"CaCO₃ ＋ 希塩酸 → CO₂",
+"Zn ＋ 希硫酸 → H₂"
+],
+"e": "キップの装置で加熱なしに発生できるのは固体＋希酸のもの。MnO₂＋濃塩酸は加熱が必要です。",
+"s": "無機化学／気体のまとめ（発生・捕集・乾燥）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u8"
+},
+{
+"q": "赤褐色の気体は？",
+"c": [
+"NO₂",
+"Cl₂",
+"F₂",
+"O₃"
+],
+"e": "NO₂：赤褐色、Cl₂：黄緑、F₂：淡黄、O₃：淡青。",
+"s": "無機化学／気体のまとめ（発生・捕集・乾燥）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u8"
+},
+{
+"q": "CO₂に混ざったHClを取り除くために通す液体は？",
+"c": [
+"NaHCO₃水溶液",
+"濃硫酸",
+"水酸化ナトリウム水溶液",
+"石灰水"
+],
+"e": "HClだけを吸収し、CO₂は発生させます。NaOH・石灰水はCO₂も吸収してしまいます。",
+"s": "無機化学／気体のまとめ（発生・捕集・乾燥）",
+"l": "https://realizefield.github.io/h-kagaku-muki/#study/u8"
+}
+]
+},
+{
+"n": 17,
+"ch": 3,
+"t": "有機化合物の基礎・元素分析・異性体",
+"sub": "官能基・組成式と分子式・構造異性体と立体異性体",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u1",
+"ln": "有機化学・有機化合物の基礎・元素分析・異性体",
+"groups": [
+{
+"name": "有機化合物の表現・官能基",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u1",
+"pts": [
+"有機化合物の表し方：原子間の結合を価標で表すのが{{構造式}}、官能基を明示するのが{{示性式}}、原子の個数を表すのが{{分子式}}、原子数の比を最も簡単な整数比で表すのが{{組成式}}。",
+"酢酸の表し方：示性式は{{CH₃COOH}}、分子式は{{C₂H₄O₂}}、組成式は{{CH₂O}}。",
+"ヒドロキシ基は{{－OH}}。これをもつ化合物は{{アルコール}}（エタノールC₂H₅－OH）と{{フェノール類}}（フェノールC₆H₅－OH）。",
+"アルデヒド基は{{－CHO}}、ケトン基は{{－CO－}}。この2つを合わせて{{カルボニル基}}という。"
+]
+},
+{
+"name": "元素分析と組成式・分子式",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u5",
+"pts": [
+"元素分析では、試料を{{完全燃焼}}させ、生じるCO₂とH₂Oの質量を測る。",
+"吸収管は、先に{{塩化カルシウム管}}（H₂Oを吸収）、次に{{ソーダ石灰管}}（CO₂を吸収）の順につなぐ。",
+"順番を逆にできない理由：ソーダ石灰は{{CO₂もH₂Oも}}吸収するので、それぞれの質量を別々に求められなくなるから。",
+"Cの質量 ＝ CO₂の質量 × {{12/44}}"
+]
+},
+{
+"name": "異性体",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u6",
+"pts": [
+"{{分子式}}が同じで、構造や原子の配置が異なる化合物を{{異性体}}という。",
+"異性体は、原子のつながり方が違う{{構造異性体}}と、つながり方は同じで空間配置が違う{{立体異性体}}に分けられる。",
+"立体異性体には、{{幾何異性体（シス-トランス異性体）}}と{{鏡像異性体（光学異性体）}}がある。",
+"C₂H₆Oの構造異性体は、{{エタノール}}（CH₃CH₂OH）と{{ジメチルエーテル}}（CH₃OCH₃）。官能基は{{ヒドロキシ基}}と{{エーテル結合}}で違う。"
+]
+}
+],
+"qs": [
+{
+"q": "次のうち、示性式の「－OH」の官能基の名はどれ？",
+"c": [
+"ヒドロキシ基",
+"カルボキシ基",
+"アミノ基",
+"カルボニル基"
+],
+"e": "－OH は「ヒドロキシ基」。これをもつ化合物がアルコール（例：エタノール C₂H₅－OH）です。",
+"s": "有機化学／有機化合物の表現・官能基",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u1"
+},
+{
+"q": "元素分析の装置で、塩化カルシウム管が吸収するものは？",
+"c": [
+"水（H₂O）",
+"二酸化炭素（CO₂）",
+"酸素（O₂）",
+"水素（H₂）"
+],
+"e": "塩化カルシウム管は水を吸収し、ソーダ石灰管は二酸化炭素を吸収します。",
+"s": "有機化学／元素分析と組成式・分子式",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u5"
+},
+{
+"q": "異性体の説明として正しいのは？",
+"c": [
+"分子式が同じで、構造や配置が異なる",
+"組成式が同じで、分子式が異なる",
+"構造は同じで、分子式が異なる",
+"官能基が同じで、炭素の数が異なる"
+],
+"e": "分子式が同じなのに、原子のつながり方や空間配置が違う化合物です。",
+"s": "有機化学／異性体",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u6"
+},
+{
+"q": "CH₃－CHO の「－CHO」の官能基の名は？",
+"c": [
+"アルデヒド基",
+"ケトン基",
+"カルボキシ基",
+"エステル結合"
+],
+"e": "－CHO はアルデヒド基。アセトアルデヒドは CH₃－CHO です。",
+"s": "有機化学／有機化合物の表現・官能基",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u1"
+},
+{
+"q": "元素分析の装置で、ソーダ石灰管が吸収するものは？",
+"c": [
+"二酸化炭素（CO₂）",
+"水（H₂O）",
+"酸素（O₂）",
+"一酸化炭素（CO）"
+],
+"e": "ソーダ石灰は水も吸収するので、塩化カルシウム管の後ろにつなぎます。",
+"s": "有機化学／元素分析と組成式・分子式",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u5"
+},
+{
+"q": "異性体を2つに分けたとき、正しい組み合わせは？",
+"c": [
+"構造異性体と立体異性体",
+"幾何異性体と鏡像異性体だけ",
+"飽和異性体と不飽和異性体",
+"鎖式異性体と環式異性体"
+],
+"e": "立体異性体はさらに、幾何異性体と鏡像異性体に分かれます。",
+"s": "有機化学／異性体",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u6"
+},
+{
+"q": "CH₃－CO－CH₃（アセトン）の「－CO－」の官能基の名は？",
+"c": [
+"ケトン基",
+"アルデヒド基",
+"エーテル結合",
+"カルボキシ基"
+],
+"e": "－CO－ はケトン基です。",
+"s": "有機化学／有機化合物の表現・官能基",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u1"
+},
+{
+"q": "吸収管をつなぐ正しい順番は？",
+"c": [
+"塩化カルシウム管 → ソーダ石灰管",
+"ソーダ石灰管 → 塩化カルシウム管",
+"どちらでもよい",
+"酸化銅(Ⅱ) → ソーダ石灰管 → 塩化カルシウム管"
+],
+"e": "ソーダ石灰が水も二酸化炭素も吸収するので、先に塩化カルシウム管で水だけを吸収させます。",
+"s": "有機化学／元素分析と組成式・分子式",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u5"
+}
+]
+},
+{
+"n": 18,
+"ch": 3,
+"t": "脂肪族炭化水素",
+"sub": "アルカン・アルケン・アルキン",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u2",
+"ln": "有機化学・脂肪族炭化水素",
+"groups": [
+{
+"name": "アルカン（メタン）",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u2",
+"pts": [
+"アルカンの一般式は{{CₙH₂ₙ₊₂}}。炭素間が{{単結合}}だけの{{飽和炭化水素}}で、安定して反応しにくい。",
+"アルケンの一般式は{{CₙH₂ₙ}}、アルキンの一般式は{{CₙH₂ₙ₋₂}}。どちらも{{不飽和炭化水素}}。",
+"メタンに塩素を混ぜて{{光}}を当てると、HがClに置き換わる{{置換反応}}が起こる。",
+"メタンの塩素置換体：CH₃Cl は{{クロロメタン}}、CH₂Cl₂ は{{ジクロロメタン}}、CHCl₃ は{{トリクロロメタン}}、CCl₄ は{{テトラクロロメタン}}。"
+]
+},
+{
+"name": "アルケン（エチレン）",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u3",
+"pts": [
+"アルケンは炭素間に{{二重結合}}（C＝C）をもち、一般式は{{CₙH₂ₙ}}。",
+"エチレンの示性式は{{CH₂＝CH₂}}。分子は{{平面}}構造で、C＝C間の距離はC－C間より{{短い}}。",
+"エチレンの実験室的製法：{{エタノール}}に{{濃硫酸}}を加えて約{{170}}℃に加熱する（{{分子内脱水}}）。",
+"C₂H₅OH → {{C₂H₄}} ＋ H₂O （濃硫酸、約170℃）"
+]
+},
+{
+"name": "アルキン（アセチレン）",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u4",
+"pts": [
+"アルキンは炭素間に{{三重結合}}をもち、一般式は{{CₙH₂ₙ₋₂}}。アセチレンの示性式は{{CH≡CH}}。",
+"アセチレンは{{直線}}構造。C≡C間の距離はC－C間より{{短い}}。",
+"アセチレンの実験室的製法：{{炭化カルシウム（カーバイド）}}に{{水}}を加える。",
+"CaC₂ ＋ 2H₂O → {{Ca(OH)₂}} ＋ {{CH≡CH}}"
+]
+}
+],
+"qs": [
+{
+"q": "アルカンの一般式はどれ？",
+"c": [
+"CₙH₂ₙ₊₂",
+"CₙH₂ₙ",
+"CₙH₂ₙ₋₂",
+"CₙHₙ"
+],
+"e": "アルカン CₙH₂ₙ₊₂、アルケン CₙH₂ₙ、アルキン CₙH₂ₙ₋₂。",
+"s": "有機化学／アルカン（メタン）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u2"
+},
+{
+"q": "エチレンを実験室でつくるときの原料の組み合わせは？",
+"c": [
+"エタノールと濃硫酸",
+"酢酸ナトリウムと水酸化ナトリウム",
+"炭化カルシウムと水",
+"エタノールと水酸化ナトリウム"
+],
+"e": "エタノールに濃硫酸を加えて約170℃に加熱します（分子内脱水）。",
+"s": "有機化学／アルケン（エチレン）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u3"
+},
+{
+"q": "アセチレンを実験室でつくるときの原料は？",
+"c": [
+"炭化カルシウム（カーバイド）と水",
+"エタノールと濃硫酸",
+"酢酸ナトリウムと水酸化ナトリウム",
+"炭素と水素"
+],
+"e": "CaC₂ ＋ 2H₂O → Ca(OH)₂ ＋ CH≡CH。",
+"s": "有機化学／アルキン（アセチレン）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u4"
+},
+{
+"q": "アルケンの一般式はどれ？",
+"c": [
+"CₙH₂ₙ",
+"CₙH₂ₙ₊₂",
+"CₙH₂ₙ₋₂",
+"CₙH₂ₙ₊₁"
+],
+"e": "二重結合が1つあると、アルカンよりHが2個少なくなります。",
+"s": "有機化学／アルカン（メタン）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u2"
+},
+{
+"q": "エチレンの製法で、加熱する温度はおよそ何℃？",
+"c": [
+"約170℃",
+"約130℃",
+"約100℃",
+"約300℃"
+],
+"e": "約170℃だとエチレン（分子内脱水）、約130℃だとジエチルエーテル（分子間脱水）。",
+"s": "有機化学／アルケン（エチレン）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u3"
+},
+{
+"q": "アセチレンの製法の化学反応式で、正しいのは？",
+"c": [
+"CaC₂ ＋ 2H₂O → Ca(OH)₂ ＋ CH≡CH",
+"CaC₂ ＋ H₂O → CaO ＋ CH≡CH",
+"CaCO₃ ＋ 2HCl → CaCl₂ ＋ CH≡CH",
+"CaC₂ ＋ 2HCl → CaCl₂ ＋ CH₄"
+],
+"e": "炭化カルシウムと水から、水酸化カルシウムとアセチレンができます。",
+"s": "有機化学／アルキン（アセチレン）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u4"
+},
+{
+"q": "アルキンの一般式はどれ？",
+"c": [
+"CₙH₂ₙ₋₂",
+"CₙH₂ₙ",
+"CₙH₂ₙ₊₂",
+"CₙH₂ₙ₊₁"
+],
+"e": "三重結合が1つあると、アルカンよりHが4個少なくなります。",
+"s": "有機化学／アルカン（メタン）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u2"
+},
+{
+"q": "エチレンの製法の化学反応式で正しいのは？",
+"c": [
+"C₂H₅OH → C₂H₄ ＋ H₂O",
+"C₂H₅OH → C₂H₂ ＋ H₂O",
+"C₂H₅OH → CH₄ ＋ CO",
+"C₂H₅OH → C₂H₆ ＋ O"
+],
+"e": "エタノールから水がとれると C₂H₄（エチレン）ができます。C₂H₂ はアセチレンです。",
+"s": "有機化学／アルケン（エチレン）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u3"
+}
+]
+},
+{
+"n": 19,
+"ch": 3,
+"t": "アルコール・アルデヒド・ケトン",
+"sub": "アルコールとエーテル・アルデヒドとケトン",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u7",
+"ln": "有機化学・アルコール・アルデヒド・ケトン",
+"groups": [
+{
+"name": "アルコールとエーテル",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u7",
+"pts": [
+"－OH を{{ヒドロキシ基}}といい、これをもつ化合物が{{アルコール}}。－O－ を{{エーテル結合}}といい、これをもつ化合物が{{エーテル}}。",
+"CₙH₂ₙ₊₂O の異性体には、{{アルコール}}と{{エーテル}}がある。",
+"－OH のついた炭素に結合する炭素が、{{1個以下}}なら第一級、{{2個}}なら第二級、{{3個}}なら第三級アルコール。",
+"酸化：{{第一級}}アルコール → {{アルデヒド}} → {{カルボン酸}}。{{第二級}}アルコール → {{ケトン}}。{{第三級}}アルコールは酸化されにくい。",
+"アルコールに金属{{ナトリウム}}を加えると、気体の{{水素}}が発生し、{{ナトリウムアルコキシド}} R－ONa ができる。",
+"エタノールに濃硫酸を加え、約{{130}}℃に熱すると{{分子間}}脱水で{{ジエチルエーテル}}ができる。約{{170}}℃に熱すると{{分子内}}脱水で{{エチレン}}ができる。"
+]
+},
+{
+"name": "アルデヒドとケトン",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u8",
+"pts": [
+"{{ケトン}}基は ＞C＝O、{{アルデヒド}}基は －CHO。それぞれをもつ化合物をケトン、アルデヒドという。",
+"ホルムアルデヒド・アセトアルデヒド・アセトンは、どれも水に{{溶けやすい}}。",
+"アルデヒドは{{還元}}性をもつ。検出には{{銀鏡反応}}と{{フェーリング反応}}を使う。",
+"{{銀鏡}}反応：アンモニア性硝酸銀水溶液にアルデヒドを加えると、{{銀}} Ag が析出する。",
+"{{フェーリング}}反応：アルデヒドを加えると、{{赤褐}}色の {{Cu₂O}}（酸化銅(Ⅰ)）が沈殿する。",
+"{{ギ酸}}はカルボン酸だが、アルデヒド基をもつので{{銀鏡}}反応を示す（フェーリング反応は起こりにくい）。"
+]
+}
+],
+"qs": [
+{
+"q": "－OH をもつ化合物を何という？",
+"c": [
+"アルコール",
+"エーテル",
+"アルデヒド",
+"エステル"
+],
+"e": "－OH（ヒドロキシ基）をもつのがアルコールです。",
+"s": "有機化学／アルコールとエーテル",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u7"
+},
+{
+"q": "アルデヒド基を表すのは？",
+"c": [
+"－CHO",
+"＞C＝O",
+"－COOH",
+"－OH"
+],
+"e": "＞C＝O はケトン基、－COOH はカルボキシ基です。",
+"s": "有機化学／アルデヒドとケトン",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u8"
+},
+{
+"q": "－O－（エーテル結合）をもつ化合物を何という？",
+"c": [
+"エーテル",
+"アルコール",
+"ケトン",
+"エステル"
+],
+"e": "炭化水素基が酸素原子で結びついた形がエーテルです。",
+"s": "有機化学／アルコールとエーテル",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u7"
+},
+{
+"q": "還元性をもつのは？",
+"c": [
+"アルデヒド",
+"ケトン",
+"エーテル",
+"エステル"
+],
+"e": "ケトンには還元性がありません。",
+"s": "有機化学／アルデヒドとケトン",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u8"
+},
+{
+"q": "CₙH₂ₙ₊₂O で表される化合物には、どんな異性体がある？",
+"c": [
+"アルコールとエーテル",
+"アルデヒドとケトン",
+"カルボン酸とエステル",
+"アルカンとアルケン"
+],
+"e": "たとえば C₂H₆O は、エタノールとジメチルエーテルです。",
+"s": "有機化学／アルコールとエーテル",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u7"
+},
+{
+"q": "メタノールの蒸気に、熱した銅線を入れてできる物質は？",
+"c": [
+"ホルムアルデヒド",
+"ギ酸",
+"アセトン",
+"エタノール"
+],
+"e": "CH₃OH ＋ CuO → HCHO ＋ H₂O ＋ Cu。",
+"s": "有機化学／アルデヒドとケトン",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u8"
+},
+{
+"q": "第一級アルコールを酸化すると、順に何ができる？",
+"c": [
+"アルデヒド → カルボン酸",
+"ケトン → カルボン酸",
+"エーテル → エステル",
+"アルケン → アルカン"
+],
+"e": "第一級は、アルデヒドを経てカルボン酸になります。",
+"s": "有機化学／アルコールとエーテル",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u7"
+},
+{
+"q": "酢酸カルシウムを乾留してできる物質は？",
+"c": [
+"アセトン",
+"アセトアルデヒド",
+"酢酸エチル",
+"エタノール"
+],
+"e": "(CH₃COO)₂Ca → CH₃COCH₃ ＋ CaCO₃。",
+"s": "有機化学／アルデヒドとケトン",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u8"
+}
+]
+},
+{
+"n": 20,
+"ch": 3,
+"t": "カルボン酸・エステル・油脂",
+"sub": "カルボン酸とエステル・油脂・セッケンと合成洗剤",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u9",
+"ln": "有機化学・カルボン酸・エステル・油脂",
+"groups": [
+{
+"name": "カルボン酸とエステル",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u9",
+"pts": [
+"－COOH を{{カルボキシ}}基といい、これをもつ化合物を{{カルボン酸}}という。",
+"－COOH が1個のカルボン酸を{{モノ}}カルボン酸（1価）、2個のカルボン酸を{{ジ}}カルボン酸（2価）という。",
+"覚えるモノカルボン酸：{{ギ酸}} HCOOH、{{酢酸}} CH₃COOH、{{プロピオン酸}} CH₃CH₂COOH、{{乳酸}} CH₃CH(OH)COOH、{{安息香酸}} C₆H₅COOH。",
+"覚えるジカルボン酸：{{フマル}}酸（トランス型）、{{マレイン}}酸（シス型）、{{フタル}}酸、{{テレフタル}}酸、{{シュウ}}酸 HOOC－COOH。"
+]
+},
+{
+"name": "油脂",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u10",
+"pts": [
+"高級脂肪酸と{{グリセリン}}のエステルを{{油脂}}という。油脂は、グリセリン1分子と高級脂肪酸{{3}}分子からできている。",
+"油脂のうち、常温で固体のものを{{脂肪}}（飽和脂肪酸が多い）、液体のものを{{脂肪油}}（不飽和脂肪酸が多い）という。",
+"覚える高級脂肪酸：{{パルミチン酸}} C₁₅H₃₁COOH、{{ステアリン酸}} C₁₇H₃₅COOH、{{オレイン酸}} C₁₇H₃₃COOH、{{リノール酸}} C₁₇H₃₁COOH、{{リノレン酸}} C₁₇H₂₉COOH。",
+"【暗記】「バス降りれん」：{{パ}}ルミチン酸・{{ス}}テアリン酸・{{オ}}レイン酸・{{リ}}ノール酸・{{レン}}リノレン酸の順。C＝C は 0・0・1・2・3 個。"
+]
+},
+{
+"name": "セッケンと合成洗剤",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u11",
+"pts": [
+"セッケンは、{{高級脂肪酸}}の{{ナトリウム}}塩。油脂を{{けん化}}するか、高級脂肪酸を NaOH で{{中和}}してつくる。",
+"セッケンは、油になじむ{{親油基}}（疎水基）と、水になじむ{{親水基}}（－COONa）をもつ。このような物質を{{界面活性剤}}という。",
+"油汚れを{{ミセル}}でつつんで水中に散らす作用を{{乳化}}作用、油で濁った液を{{乳濁液}}という。",
+"セッケン水は{{塩基}}性。{{羊毛}}や{{絹}}（タンパク質）の洗濯には向かない。"
+]
+}
+],
+"qs": [
+{
+"q": "－COOH を何という？",
+"c": [
+"カルボキシ基",
+"ヒドロキシ基",
+"アルデヒド基",
+"ケトン基"
+],
+"e": "これをもつ化合物がカルボン酸です。",
+"s": "有機化学／カルボン酸とエステル",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u9"
+},
+{
+"q": "油脂は何と何のエステル？",
+"c": [
+"グリセリンと高級脂肪酸",
+"エタノールと酢酸",
+"エチレングリコールと高級脂肪酸",
+"グリセリンと酢酸"
+],
+"e": "グリセリン1分子と高級脂肪酸3分子からできます。",
+"s": "有機化学／油脂",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u10"
+},
+{
+"q": "セッケンは何？",
+"c": [
+"高級脂肪酸のナトリウム塩",
+"高級脂肪酸のエステル",
+"硫酸のエステル",
+"グリセリン"
+],
+"e": "RCOONa の形です。",
+"s": "有機化学／セッケンと合成洗剤",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u11"
+},
+{
+"q": "マレイン酸の構造は？",
+"c": [
+"シス形",
+"トランス形",
+"鏡像異性体",
+"直鎖飽和"
+],
+"e": "「フマトラ、マレシス」で覚えます。フマル酸はトランス、マレイン酸はシス。",
+"s": "有機化学／カルボン酸とエステル",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u9"
+},
+{
+"q": "飽和脂肪酸を多く含む油脂は、常温でどうなる？",
+"c": [
+"固体（脂肪）",
+"液体（脂肪油）",
+"気体",
+"どちらでもない"
+],
+"e": "形がそろって固まりやすいためです。",
+"s": "有機化学／油脂",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u10"
+},
+{
+"q": "セッケンの親水基は？",
+"c": [
+"－COONa",
+"炭化水素基",
+"－CH₃",
+"－OH のみ"
+],
+"e": "炭化水素基の部分は、油になじむ親油基です。",
+"s": "有機化学／セッケンと合成洗剤",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u11"
+},
+{
+"q": "フマル酸の構造は？",
+"c": [
+"トランス形",
+"シス形",
+"環状",
+"分枝"
+],
+"e": "COOH が反対側にあります。",
+"s": "有機化学／カルボン酸とエステル",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u9"
+},
+{
+"q": "C＝C を1個もつ高級脂肪酸は？",
+"c": [
+"オレイン酸",
+"ステアリン酸",
+"リノール酸",
+"パルミチン酸"
+],
+"e": "「パ・ス・オ・リ・レン」の順に、C＝C は 0・0・1・2・3 個。",
+"s": "有機化学／油脂",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u10"
+}
+]
+},
+{
+"n": 21,
+"ch": 3,
+"t": "芳香族化合物",
+"sub": "ベンゼン・フェノール類・芳香族カルボン酸・アニリン・分離",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u12",
+"ln": "有機化学・芳香族化合物",
+"groups": [
+{
+"name": "ベンゼンと芳香族炭化水素",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u12",
+"pts": [
+"ベンゼンは炭素が{{正六角形}}に並び、炭素間の結合は単結合と二重結合の中間の{{1.5}}重結合。6個の炭素と6個の水素は同一平面上にある。",
+"ベンゼンは、付加反応より{{置換}}反応が起こりやすい（付加するとベンゼン環が壊れるため）。",
+"ベンゼンの製法：{{アセチレン}}を{{Fe}}触媒で約{{500}}℃に加熱する。"
+]
+},
+{
+"name": "フェノール類",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u13",
+"pts": [
+"ベンゼン環に直接 －OH が結合した化合物を{{フェノール}}類という。フェノールは無色の{{結晶}}。",
+"フェノールは{{弱酸}}性。NaOH と{{中和}}して{{ナトリウムフェノキシド}}（C₆H₅ONa）になる。",
+"フェノールに Na を加えると{{水素}}が発生する。酢酸や無水酢酸と反応して{{酢酸フェニル}}（エステル）ができる。"
+]
+},
+{
+"name": "芳香族カルボン酸",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u14",
+"pts": [
+"ベンゼン環に{{カルボキシ}}基が結合した化合物を芳香族カルボン酸という。弱酸性で、{{炭酸}}より強い酸。",
+"安息香酸（C₇H₆O₂）の製法：{{トルエン}}を KMnO₄ で酸化 → 安息香酸カリウム → {{HCl}}を加えて弱酸遊離。",
+"安息香酸に NaHCO₃ を加えると{{二酸化炭素}}が発生する（炭酸より強い酸だから）。"
+]
+},
+{
+"name": "アニリンと芳香族窒素化合物",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u15",
+"pts": [
+"アニリンは、ベンゼン環に{{アミノ}}基 －NH₂ が結合した代表的な芳香族アミン。{{弱塩基}}性で、無色の油状の液体。",
+"アニリンの製法：ニトロベンゼンを{{Sn}}と濃塩酸で還元 →{{アニリン塩酸塩}}→ {{NaOH}}を加えて弱塩基遊離。",
+"アニリンは空気中で酸化されて{{赤褐}}色になる。さらし粉で{{赤紫}}色、ニクロム酸カリウムで{{黒}}色（アニリンブラック）。"
+]
+},
+{
+"name": "芳香族化合物の分離",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u16",
+"pts": [
+"酸や塩基は、{{塩}}にすると水に溶けやすくなるので、水層に移る。{{中性}}の物質はエーテル層に残る。",
+"アニリン（弱塩基）は、{{希塩酸}}を加えるとアニリン塩酸塩になって{{水}}層に移る。",
+"安息香酸は、{{NaHCO₃}}水溶液と反応して安息香酸ナトリウムになり、水層に移る（炭酸より強い酸）。"
+]
+}
+],
+"qs": [
+{
+"q": "ベンゼン C₆H₆ の炭素原子間の結合について、正しいものはどれ？",
+"c": [
+"単結合と二重結合の中間の、すべて同じ長さの結合",
+"3つの単結合と3つの二重結合が入れかわり続ける",
+"すべて単結合",
+"すべて三重結合"
+],
+"e": "ベンゼンの炭素間の結合はすべて同じ長さで、単結合と二重結合の中間（1.5重結合）です。6個の C と6個の H は同一平面上にあります。",
+"s": "有機化学／ベンゼンと芳香族炭化水素",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u12"
+},
+{
+"q": "フェノールの構造の特徴は？",
+"c": [
+"ベンゼン環に －OH が直接結合している",
+"ベンゼン環に －CH₂OH が結合している",
+"ベンゼン環に －COOH が結合している",
+"ベンゼン環に －NH₂ が結合している"
+],
+"e": "－CH₂OH をもつベンジルアルコールはフェノール類ではなく、アルコールです。",
+"s": "有機化学／フェノール類",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u13"
+},
+{
+"q": "安息香酸を得るためのトルエンの処理は？",
+"c": [
+"KMnO₄ で酸化し、塩酸を加える",
+"KMnO₄ で還元する",
+"濃硫酸でスルホン化する",
+"H₂・Ni で付加する"
+],
+"e": "酸化で安息香酸カリウムができ、HCl で弱酸遊離すると安息香酸が出ます。",
+"s": "有機化学／芳香族カルボン酸",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u14"
+},
+{
+"q": "アニリンの液性は？",
+"c": [
+"弱塩基性",
+"弱酸性",
+"中性",
+"強酸性"
+],
+"e": "アミノ基 －NH₂ をもち、酸と反応して塩をつくります。",
+"s": "有機化学／アニリンと芳香族窒素化合物",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u15"
+},
+{
+"q": "フェノール・安息香酸・アニリン・ニトロベンゼンのエーテル溶液に、最初に希塩酸を加えると、水層に移るのは？",
+"c": [
+"アニリン",
+"フェノール",
+"安息香酸",
+"ニトロベンゼン"
+],
+"e": "塩基性のアニリンが、塩酸塩になって水層に移ります。",
+"s": "有機化学／芳香族化合物の分離",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u16"
+},
+{
+"q": "ベンゼンは、付加反応よりも置換反応が起こりやすい。その理由は？",
+"c": [
+"付加するとベンゼン環の安定な構造がこわれるから",
+"置換反応のほうが発熱が大きいから",
+"ベンゼンには二重結合がないから",
+"水素原子が取れやすいから"
+],
+"e": "付加反応が起こるとベンゼン環が壊れます。ベンゼン環は安定なので、環が残る置換反応のほうが起こりやすいのです。",
+"s": "有機化学／ベンゼンと芳香族炭化水素",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u12"
+},
+{
+"q": "フェノールの水溶液に塩化鉄(Ⅲ)水溶液を加えると？",
+"c": [
+"紫色に呈色する",
+"赤褐色の沈殿ができる",
+"白色の沈殿ができる",
+"変化しない"
+],
+"e": "ベンゼン環に直接 －OH がある物質の検出反応です。ベンジルアルコールは呈色しません。",
+"s": "有機化学／フェノール類",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u13"
+},
+{
+"q": "安息香酸に NaHCO₃ 水溶液を加えると？",
+"c": [
+"二酸化炭素が発生する",
+"水素が発生する",
+"変化しない",
+"白色沈殿ができる"
+],
+"e": "安息香酸は炭酸より強い酸だからです。",
+"s": "有機化学／芳香族カルボン酸",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u14"
+}
+]
+},
+{
+"n": 22,
+"ch": 3,
+"t": "糖類（炭水化物）",
+"sub": "単糖・二糖・多糖・セルロースと繊維",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u21",
+"ln": "有機化学・糖類（炭水化物）",
+"groups": [
+{
+"name": "高分子化合物の基礎（天然高分子）",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u21",
+"pts": [
+"分子量がおよそ {{1万}} 以上の分子を {{高分子化合物}}（高分子）という。",
+"自然界に存在する高分子化合物を {{天然高分子化合物}}、人工的に合成されたものを {{合成高分子化合物}} という。",
+"高分子化合物の構成単位となる小さな分子を {{単量体}}（モノマー）という。"
+]
+},
+{
+"name": "単糖類（グルコース・フルクトース・ガラクトース）",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u17",
+"pts": [
+"糖類の一般式は {{Cm(H₂O)n}}。炭素と水が結合した形なので {{炭水化物}} ともいう。",
+"単糖類の分子式は {{C₆H₁₂O₆}}。ただし、リボースだけは {{C₅H₁₀O₅}}。",
+"二糖類の分子式は {{C₁₂H₂₂O₁₁}}、多糖類の分子式は {{(C₆H₁₀O₅)n}}。"
+]
+},
+{
+"name": "二糖類（マルトース・スクロースなど）",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u18",
+"pts": [
+"二糖類は、単糖 {{2}} 分子が {{脱水縮合}} したもの。",
+"単糖どうしの －OH の間の縮合でできる －O－ を {{グリコシド}} 結合という。",
+"二糖類を加水分解すると、{{単糖2分子}} になる。"
+]
+},
+{
+"name": "多糖類（デンプン・グリコーゲン）",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u19",
+"pts": [
+"多糖類の分子式は {{(C₆H₁₀O₅)n}}。n を {{重合度}} という。",
+"多糖類は水に {{溶けにくく}}、甘味が {{ない}}。還元性も {{ない}}。",
+"多糖類を希酸や酵素で加水分解すると、{{二糖類}} を経て {{単糖類}} になる。"
+]
+},
+{
+"name": "セルロースと繊維（再生繊維・半合成繊維）",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u20",
+"pts": [
+"セルロースは {{β}}-グルコースが ①－{{④}} で縮合重合した直鎖状の多糖。",
+"セルロースは植物の {{細胞壁}} の主成分で、綿・麻はほぼセルロース。",
+"セルロースは熱水にも溶けず、{{ヨウ素デンプン}} 反応を示さない。デンプンより加水分解されにくい。"
+]
+}
+],
+"qs": [
+{
+"q": "分子量がおよそいくつ以上の分子を高分子化合物という？",
+"c": [
+"1万",
+"100",
+"1000",
+"100万"
+],
+"e": "分子量がおよそ1万以上の分子を高分子化合物（高分子）といいます。",
+"s": "有機化学／高分子化合物の基礎（天然高分子）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u21"
+},
+{
+"q": "糖類は一般式 Cm(H₂O)n で表されるため、何ともよばれる？",
+"c": [
+"炭水化物",
+"脂質",
+"タンパク質",
+"核酸"
+],
+"e": "炭素Cと水H₂Oが結合した形なので「炭水化物」といいます。",
+"s": "有機化学／単糖類（グルコース・フルクトース・ガラクトース）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u17"
+},
+{
+"q": "二糖類の分子式はどれ？",
+"c": [
+"C₁₂H₂₂O₁₁",
+"C₆H₁₂O₆",
+"C₁₂H₂₄O₁₂",
+"(C₆H₁₀O₅)n"
+],
+"e": "単糖2分子から水1分子がとれるので、C₆H₁₂O₆×2 − H₂O ＝ C₁₂H₂₂O₁₁ です。",
+"s": "有機化学／二糖類（マルトース・スクロースなど）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u18"
+},
+{
+"q": "多糖類の分子式はどれ？",
+"c": [
+"(C₆H₁₀O₅)n",
+"C₆H₁₂O₆",
+"C₁₂H₂₂O₁₁",
+"(C₆H₁₂O₆)n"
+],
+"e": "単糖が脱水縮合していくので、1単位は C₆H₁₂O₆ − H₂O ＝ C₆H₁₀O₅ です。",
+"s": "有機化学／多糖類（デンプン・グリコーゲン）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u19"
+},
+{
+"q": "セルロースは何が縮合重合した高分子？",
+"c": [
+"β-グルコース",
+"α-グルコース",
+"フルクトース",
+"ガラクトース"
+],
+"e": "①－④ 結合で直鎖状につながっていて、1つおきに向きが反転しています。",
+"s": "有機化学／セルロースと繊維（再生繊維・半合成繊維）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u20"
+},
+{
+"q": "自然界に存在する高分子化合物を何という？",
+"c": [
+"天然高分子化合物",
+"合成高分子化合物",
+"無機高分子化合物",
+"低分子化合物"
+],
+"e": "デンプン・セルロース・タンパク質などは天然高分子化合物です。人工的につくったものは合成高分子化合物です。",
+"s": "有機化学／高分子化合物の基礎（天然高分子）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u21"
+},
+{
+"q": "単糖類（グルコースなど）の分子式はどれ？",
+"c": [
+"C₆H₁₂O₆",
+"C₁₂H₂₂O₁₁",
+"(C₆H₁₀O₅)n",
+"C₆H₆O"
+],
+"e": "単糖類は C₆H₁₂O₆。C₁₂H₂₂O₁₁ は二糖類、(C₆H₁₀O₅)n は多糖類です。",
+"s": "有機化学／単糖類（グルコース・フルクトース・ガラクトース）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u17"
+},
+{
+"q": "単糖どうしの縮合でできる －O－ の結合を何という？",
+"c": [
+"グリコシド結合",
+"ペプチド結合",
+"エステル結合",
+"水素結合"
+],
+"e": "糖のOH どうしが脱水縮合してできる結合です。",
+"s": "有機化学／二糖類（マルトース・スクロースなど）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u18"
+}
+]
+},
+{
+"n": 23,
+"ch": 3,
+"t": "アミノ酸・タンパク質・核酸",
+"sub": "アミノ酸・ペプチドとタンパク質・酵素・核酸",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u22",
+"ln": "有機化学・アミノ酸・タンパク質・核酸",
+"groups": [
+{
+"name": "アミノ酸（性質・等電点・検出反応）",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u22",
+"pts": [
+"1つの分子中に {{アミノ}}基 －NH₂ と {{カルボキシ}}基 －COOH をもつ化合物を {{アミノ酸}} という。",
+"同じ炭素原子にアミノ基とカルボキシ基がついたアミノ酸を {{α-アミノ酸}} という。",
+"α-アミノ酸の一般式は {{R－CH(NH₂)－COOH}}。R の部分を {{側鎖}} という。"
+]
+},
+{
+"name": "ペプチドとタンパク質（構造・変性・検出）",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u23",
+"pts": [
+"アミノ酸の －COOH と別のアミノ酸の －NH₂ から {{H₂O}} がとれてできる結合を {{ペプチド}}結合という。",
+"ペプチド結合は {{－CO－NH－}} で表される（アミド結合の一つ）。",
+"アミノ酸2個がつながったものを {{ジペプチド}}、3個を {{トリペプチド}}、たくさんを {{ポリペプチド}} という。"
+]
+},
+{
+"name": "酵素（基質特異性・最適温度・最適pH）",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u24",
+"pts": [
+"化学反応を速くし、自分自身は変化しない物質を {{触媒}} という。",
+"体の中ではたらく、タンパク質でできた触媒を {{酵素}}（生体触媒）という。",
+"酵素がはたらく相手の物質を {{基質}} という。"
+]
+},
+{
+"name": "核酸（DNA・RNA・転写と翻訳）",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u25",
+"pts": [
+"核酸は、すべての生物にある {{遺伝情報}}の担い手。",
+"塩基と五炭糖（ペントース）が結合したものを {{ヌクレオシド}} という。",
+"ヌクレオシドに {{リン酸}}が結合したものを {{ヌクレオチド}} という。"
+]
+}
+],
+"qs": [
+{
+"q": "アミノ酸の分子中にある2つの官能基の組合せはどれか。",
+"c": [
+"アミノ基とカルボキシ基",
+"ヒドロキシ基とカルボキシ基",
+"アミノ基とアルデヒド基",
+"ニトロ基とスルホ基"
+],
+"e": "アミノ酸は1つの分子中にアミノ基 －NH₂ とカルボキシ基 －COOH をもつ化合物です。",
+"s": "有機化学／アミノ酸（性質・等電点・検出反応）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u22"
+},
+{
+"q": "α-アミノ酸のうち、不斉炭素原子をもたないものはどれか。",
+"c": [
+"グリシン",
+"アラニン",
+"グルタミン酸",
+"リシン"
+],
+"e": "グリシンは側鎖 R が H なので不斉炭素原子をもたず、光学異性体がありません。",
+"s": "有機化学／アミノ酸（性質・等電点・検出反応）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u22"
+},
+{
+"q": "アミノ酸全体の電荷が0になる pH を何というか。",
+"c": [
+"等電点",
+"中和点",
+"融点",
+"凝固点"
+],
+"e": "陽イオン・双性イオン・陰イオンがつり合い、全体の電荷が0になる pH を等電点といいます。",
+"s": "有機化学／アミノ酸（性質・等電点・検出反応）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u22"
+},
+{
+"q": "アミノ酸にニンヒドリン水溶液を加えて加熱したときの色はどれか。",
+"c": [
+"赤紫〜青紫色",
+"黄色",
+"黒色",
+"血赤色"
+],
+"e": "ニンヒドリン反応は －NH₂ が反応して赤紫〜青紫色になります。アミノ酸の検出に使います。",
+"s": "有機化学／アミノ酸（性質・等電点・検出反応）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u22"
+},
+{
+"q": "ビウレット反応について正しいものはどれか。",
+"c": [
+"トリペプチド以上で赤紫色になる",
+"アミノ酸1分子でも赤紫色になる",
+"ベンゼン環があると黄色になる",
+"硫黄があると黒色沈殿ができる"
+],
+"e": "ビウレット反応は NaOH 水溶液と少量の CuSO₄ 水溶液で赤紫色。ペプチド結合が2つ以上（トリペプチド以上）必要です。",
+"s": "有機化学／ペプチドとタンパク質（構造・変性・検出）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u23"
+},
+{
+"q": "タンパク質に濃硝酸を加えて加熱すると黄色になる反応はどれか。",
+"c": [
+"キサントプロテイン反応",
+"ビウレット反応",
+"ニンヒドリン反応",
+"銀鏡反応"
+],
+"e": "ベンゼン環がニトロ化されて黄色になり、アンモニア水を加えると橙黄色になります。",
+"s": "有機化学／ペプチドとタンパク質（構造・変性・検出）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u23"
+},
+{
+"q": "酵素の性質として正しいものはどれか。",
+"c": [
+"特定の物質（基質）にだけはたらく",
+"どんな温度でも同じようにはたらく",
+"どんな pH でも同じようにはたらく",
+"反応の前後で自分自身が変化してなくなる"
+],
+"e": "酵素は基質特異性をもち、最もよくはたらく最適温度・最適 pH があります。触媒なので反応の前後で変化しません。",
+"s": "有機化学／酵素（基質特異性・最適温度・最適pH）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u24"
+},
+{
+"q": "DNA だけに含まれ、RNA には含まれない塩基はどれか。",
+"c": [
+"チミン（T）",
+"ウラシル（U）",
+"アデニン（A）",
+"グアニン（G）"
+],
+"e": "DNA の塩基は A・G・C・T、RNA の塩基は A・G・C・U です。T は DNA だけ、U は RNA だけです。",
+"s": "有機化学／核酸（DNA・RNA・転写と翻訳）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u25"
+}
+]
+},
+{
+"n": 24,
+"ch": 3,
+"t": "合成高分子",
+"sub": "合成繊維・合成樹脂・ゴム・機能性高分子",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u26",
+"ln": "有機化学・合成高分子",
+"groups": [
+{
+"name": "合成繊維（ナイロン・PET・アクリル・ビニロン）",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u26",
+"pts": [
+"合成繊維は、縮合重合でできる {{ポリアミド}}系・{{ポリエステル}}系と、付加重合でできる {{ポリビニル}}系に分けられる。",
+"ナイロン66 は、{{アジピン酸}} HOOC－(CH₂)₄－COOH と {{ヘキサメチレンジアミン}} H₂N－(CH₂)₆－NH₂ を加熱して {{縮合}}重合させてつくる。",
+"ナイロン66 の縮合重合では、繰り返し単位1つあたり H₂O が {{2}} 分子とれる（n 個つながると 2n H₂O）。"
+]
+},
+{
+"name": "合成樹脂（熱可塑性・熱硬化性・生分解性）",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u27",
+"pts": [
+"加熱するとやわらかくなり、冷やすと固まる樹脂を {{熱可塑性}}樹脂という。",
+"加熱すると硬くなり、一度固まるとやわらかくならない樹脂を {{熱硬化性}}樹脂という。",
+"熱可塑性樹脂は {{鎖状}}構造、熱硬化性樹脂は {{立体網目状}}構造をもつ。"
+]
+},
+{
+"name": "ゴム（天然ゴム・加硫・合成ゴム）",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u28",
+"pts": [
+"ゴムノキの樹皮に傷をつけると出てくる白い乳液を {{ラテックス}} という。",
+"生ゴムを空気を断って加熱（乾留）すると、{{イソプレン}} C₅H₈ が得られる。",
+"イソプレンの構造式は CH₂＝{{C(CH₃)}}－CH＝CH₂。"
+]
+},
+{
+"name": "機能性高分子（イオン交換樹脂）",
+"url": "https://realizefield.github.io/y-kagaku-muki/#study/u29",
+"pts": [
+"水溶液中のイオンを別のイオンと交換するはたらきをもつ合成樹脂を {{イオン交換樹脂}} という。",
+"{{スチレン}} に少量の {{p-ジビニルベンゼン}} を加えて共重合させると、ポリスチレン鎖が橋かけされた {{立体網目状}}構造の樹脂ができる。",
+"ポリスチレンに酸性の {{スルホ}}基 －SO₃H をつけたものを {{陽イオン}}交換樹脂という。"
+]
+}
+],
+"qs": [
+{
+"q": "ナイロン66 の原料の組合せとして正しいものはどれか。",
+"c": [
+"アジピン酸とヘキサメチレンジアミン",
+"テレフタル酸とエチレングリコール",
+"ε-カプロラクタムだけ",
+"アクリロニトリルだけ"
+],
+"e": "ナイロン66 はアジピン酸とヘキサメチレンジアミンの縮合重合でつくります。テレフタル酸とエチレングリコールは PET の原料です。",
+"s": "有機化学／合成繊維（ナイロン・PET・アクリル・ビニロン）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u26"
+},
+{
+"q": "ナイロン6 をつくる重合の種類はどれか。",
+"c": [
+"開環重合",
+"付加重合",
+"縮合重合",
+"付加縮合"
+],
+"e": "環状の ε-カプロラクタムの環を開いてつなげる開環重合でつくります。",
+"s": "有機化学／合成繊維（ナイロン・PET・アクリル・ビニロン）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u26"
+},
+{
+"q": "ポリエチレンテレフタラート（PET）の分子中に多数含まれる結合はどれか。",
+"c": [
+"エステル結合",
+"アミド結合",
+"グリコシド結合",
+"ペプチド結合"
+],
+"e": "PET はテレフタル酸とエチレングリコールの縮合重合でできるポリエステルで、エステル結合を多数もちます。",
+"s": "有機化学／合成繊維（ナイロン・PET・アクリル・ビニロン）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u26"
+},
+{
+"q": "日本で初めてつくられた合成繊維で、綿に似た性質をもつものはどれか。",
+"c": [
+"ビニロン",
+"ナイロン66",
+"アクリル繊維",
+"ポリエステル"
+],
+"e": "ビニロンは1939年に桜田一郎らが発明しました。ポリビニルアルコールをホルムアルデヒドでアセタール化してつくります。",
+"s": "有機化学／合成繊維（ナイロン・PET・アクリル・ビニロン）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u26"
+},
+{
+"q": "加熱するとやわらかくなり、冷やすと再び固まる樹脂を何というか。",
+"c": [
+"熱可塑性樹脂",
+"熱硬化性樹脂",
+"イオン交換樹脂",
+"生分解性樹脂"
+],
+"e": "鎖状構造の高分子は加熱するとやわらかくなる熱可塑性樹脂です。立体網目構造のものは加熱しても軟らかくならない熱硬化性樹脂です。",
+"s": "有機化学／合成樹脂（熱可塑性・熱硬化性・生分解性）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u27"
+},
+{
+"q": "熱硬化性樹脂はどれか。",
+"c": [
+"フェノール樹脂",
+"ポリエチレン",
+"ポリ塩化ビニル",
+"ポリスチレン"
+],
+"e": "フェノール樹脂は立体網目構造をもつ熱硬化性樹脂です。ポリエチレン・ポリ塩化ビニル・ポリスチレンは熱可塑性樹脂です。",
+"s": "有機化学／合成樹脂（熱可塑性・熱硬化性・生分解性）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u27"
+},
+{
+"q": "天然ゴムに硫黄を加えて加熱し、弾性や強さを高める操作を何というか。",
+"c": [
+"加硫",
+"けん化",
+"アセタール化",
+"ニトロ化"
+],
+"e": "硫黄を加えて加熱すると、鎖どうしが硫黄原子で橋かけ（架橋）され、弾性が大きくなります。これを加硫といいます。",
+"s": "有機化学／ゴム（天然ゴム・加硫・合成ゴム）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u28"
+},
+{
+"q": "天然ゴムの主成分であるポリイソプレンの二重結合の形はどれか。",
+"c": [
+"シス形",
+"トランス形",
+"シス形とトランス形が半分ずつ",
+"二重結合はない"
+],
+"e": "天然ゴムはシス形のポリイソプレンで、分子が丸まった形をとるため弾性があります。トランス形はグッタペルカでかたい物質です。",
+"s": "有機化学／ゴム（天然ゴム・加硫・合成ゴム）",
+"l": "https://realizefield.github.io/y-kagaku-muki/#study/u28"
+}
+]
+}
+];
+</script>
+<script>
+(function(){
+var C=window.KCFG;
+var app=document.getElementById('app');
+var save={wrong:{},best:{}};
+try{var raw=localStorage.getItem(C.key);if(raw){var o=JSON.parse(raw);if(o&&o.wrong&&o.best)save=o;}}catch(e){}
+function persist(){try{localStorage.setItem(C.key,JSON.stringify(save));}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+function hl(s){return esc(s).replace(/\{\{(.+?)\}\}/g,'<span class="rs">$1</span>');}
+function wrongOf(n){var r=[];UNITS.forEach(function(u){if(n&&u.n!==n)return;u.qs.forEach(function(q,i){if(save.wrong[u.n+'-'+i])r.push({u:u,i:i,q:q});});});return r;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function unitByN(n){return UNITS.filter(function(u){return u.n===n})[0];}
+function go(h){if((location.hash||'#home')==='#'+h||(!location.hash&&h==='home')){route();}else{location.hash=h;}}
+function math(){if(!window.renderMathInElement)return;try{renderMathInElement(app,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false,strict:'ignore',ignoredClasses:['katex']});}catch(e){}}
+function done(){math();window.scrollTo(0,0);}
+function revBtn(url,label,small){return '<a class="btn btn-gold'+(small?' btn-s':' btn-block')+'" target="_blank" rel="noopener" href="'+url+'">📘 復習：'+label+'</a>';}
+var S=null;
+
+/* 赤シート */
+function ptsHtml(u){
+  var h='';
+  if(u.groups){
+    u.groups.forEach(function(g){
+      h+='<div class="grp"><div class="grp-h">'+esc(g.name)+' <a class="grp-a noprint" target="_blank" rel="noopener" href="'+g.url+'">本編で復習 →</a></div><ul class="pts">';
+      g.pts.forEach(function(p){h+='<li>'+hl(p)+'</li>';});
+      h+='</ul></div>';
+    });
+  }else{
+    h+='<ul class="pts">';u.pts.forEach(function(p){h+='<li>'+hl(p)+'</li>';});h+='</ul>';
+  }
+  return h;
+}
+function sheetHtml(u){
+  return '<div class="sheetbar noprint"><button class="btn btn-red" id="sheetbtn">🔴 赤シートを開く</button><span class="small">大事な言葉がかくれています。ボタンを押すと全部見えます／かくれます。</span></div><div class="sheetbox closed" id="sheetbox">'+ptsHtml(u)+'</div>';
+}
+function bindSheet(){
+  var box=document.getElementById('sheetbox'),btn=document.getElementById('sheetbtn');
+  if(!box||!btn)return;
+  btn.onclick=function(){
+    var closed=box.classList.contains('closed');
+    if(closed){box.classList.remove('closed');btn.textContent='🔴 赤シートを閉じる';}
+    else{box.classList.add('closed');btn.textContent='🔴 赤シートを開く';}
+  };
+  /* 1語ずつタップで見る */
+  box.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.rs');if(t&&box.classList.contains('closed'))t.classList.toggle('peek');});
+}
+/* 花吹雪 */
+function hanafubuki(n){
+  try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){}
+  var cols=['#ffb7c5','#ff9bb3','#ffd1dc','#f8a5c2','#fff0f5'];
+  for(var i=0;i<n;i++){(function(){
+    var p=document.createElement('span');p.className='petal';
+    var w=10+Math.random()*10;
+    p.style.left=(Math.random()*100)+'vw';p.style.width=w+'px';p.style.height=(w*0.75)+'px';
+    p.style.background=cols[Math.floor(Math.random()*cols.length)];
+    p.style.setProperty('--dx',(Math.random()*300-150)+'px');
+    p.style.setProperty('--rot',(360+Math.random()*540)+'deg');
+    p.style.animationDuration=(3+Math.random()*3)+'s';p.style.animationDelay=(Math.random()*1.5)+'s';
+    document.body.appendChild(p);
+    setTimeout(function(){if(p.parentNode)p.parentNode.removeChild(p);},7500);
+  })();}
+}
+
+function home(){
+  S=null;
+  var allW=wrongOf(0).length;
+  var h='<div class="card"><b>'+esc(C.homeTitle)+'</b><div class="small">'+C.homeDesc+'</div></div>';
+  h+='<div class="card how"><b>🔰 使い方</b><ol><li>単元をえらぶ</li><li>🔴 赤シートで大事な言葉を覚える（かくれた言葉をタップすると1つずつ見られます）</li><li>✏️ 4択ミニテストに答える</li><li>まちがえたら 📘 本編へ飛んで復習</li></ol></div>';
+  if(allW>0){h+='<button class="btn btn-red btn-block" id="allw">❌ まちがえた問題だけ復習する（全単元 '+allW+'問）</button>';}
+  var lastCh=0;
+  UNITS.forEach(function(u){
+    if(u.ch!==lastCh){h+='<h2>'+esc(CHAPTERS[u.ch])+'</h2>';lastCh=u.ch;}
+    var b=save.best[u.n],w=wrongOf(u.n).length,bd;
+    if(!b){bd='<span class="badge b-no">未挑戦</span>';}
+    else{bd='<span class="badge '+(w===0?'b-ok':'b-ng')+'">'+(w===0?'✔ 全問正解':'❌ まちがい'+w)+'</span>';}
+    h+='<div class="card unit" data-u="'+u.n+'"><div class="unit-no">'+u.n+'</div><div class="unit-body"><div class="unit-t">'+esc(u.t)+'</div><div class="unit-s">'+esc(u.sub)+'</div></div>'+bd+'</div>';
+  });
+  h+='<div class="row"><button class="btn btn-sub" id="txt">📄 重要ポイントまとめ（赤シート・印刷用）</button></div>';
+  h+='<div class="row">';C.mains.forEach(function(m){h+='<a class="btn btn-sub" href="'+m[1]+'" target="_blank" rel="noopener">📘 本編：'+esc(m[0])+'</a>';});h+='</div>';
+  app.innerHTML=h;
+  var a=document.getElementById('allw');if(a)a.onclick=function(){startQuiz(0,true);};
+  document.getElementById('txt').onclick=function(){go('text');};
+  Array.prototype.forEach.call(app.querySelectorAll('.unit'),function(el){el.onclick=function(){go('unit/'+el.getAttribute('data-u'));};});
+  done();
+}
+
+function unitView(n){
+  S=null;
+  var u=unitByN(n);if(!u){home();return;}
+  var w=wrongOf(n).length;
+  var h='<button class="btn btn-sub" id="back">← もどる（単元一覧へ）</button>';
+  h+='<h2>'+u.n+'　'+esc(u.t)+'</h2><div class="small">'+esc(u.sub)+'</div>';
+  h+='<div class="card" style="margin-top:10px"><b>🔑 この単元の「これだけは」</b>'+sheetHtml(u)+'</div>';
+  h+='<button class="btn btn-main btn-block" id="go">✏️ 4択ミニテストに挑戦（'+u.qs.length+'問）</button>';
+  if(w>0)h+='<button class="btn btn-red btn-block" id="gow">❌ この単元のまちがいだけ復習（'+w+'問）</button>';
+  h+=revBtn(u.l,'本編「'+esc(u.ln)+'」へ');
+  h+='<div class="note">※本編は新しいタブで開きます。復習が終わったらタブを閉じると、ここにもどれます。</div>';
+  var p=unitByN(n-1),nx=unitByN(n+1);
+  h+='<div class="row">'+(p?'<button class="btn btn-sub" id="pv">← '+p.n+' '+esc(p.t)+'</button>':'')+(nx?'<button class="btn btn-sub" id="nx">'+nx.n+' '+esc(nx.t)+' →</button>':'')+'</div>';
+  app.innerHTML=h;
+  bindSheet();
+  document.getElementById('back').onclick=function(){go('home');};
+  document.getElementById('go').onclick=function(){startQuiz(n,false);};
+  var g=document.getElementById('gow');if(g)g.onclick=function(){startQuiz(n,true);};
+  var pv=document.getElementById('pv');if(pv)pv.onclick=function(){go('unit/'+p.n);};
+  var nb=document.getElementById('nx');if(nb)nb.onclick=function(){go('unit/'+nx.n);};
+  done();
+}
+
+function startQuiz(n,onlyWrong){
+  var items=[];
+  if(onlyWrong){wrongOf(n).forEach(function(x){items.push({u:x.u,i:x.i,q:x.q});});}
+  else{var u=unitByN(n);u.qs.forEach(function(q,i){items.push({u:u,i:i,q:q});});}
+  if(!items.length){go(n?('unit/'+n):'home');return;}
+  items=shuffle(items);
+  items.forEach(function(it){it.opts=shuffle(it.q.c.map(function(t,k){return{t:t,ok:k===0};}));it.sel=-1;});
+  S={n:n,only:onlyWrong,items:items,graded:false,warned:false};
+  quizPage();
+}
+function quizPage(){
+  var h='<button class="btn btn-sub" id="back">← もどる（'+(S.n?'単元へ':'単元一覧へ')+'）</button>';
+  h+='<h2>'+(S.only?'【まちがい復習】':'')+(S.n?(S.n+'　'+esc(unitByN(S.n).t)):'全単元')+'　4択（'+S.items.length+'問）</h2>';
+  h+='<div class="small">ぜんぶ選んでから、いちばん下の「採点する」を押してください。</div><div id="sum"></div>';
+  S.items.forEach(function(it,idx){
+    h+='<div class="card q-card" id="qc'+idx+'"><div class="q-no">問'+(idx+1)+(S.n?'':' <span class="q-unit">（'+it.u.n+' '+esc(it.u.t)+'）</span>')+'</div><div class="q-text">'+esc(it.q.q)+'</div>';
+    it.opts.forEach(function(o,k){h+='<button class="choice" data-i="'+idx+'" data-k="'+k+'"><span class="mk">'+['①','②','③','④'][k]+'</span><span>'+esc(o.t)+'</span></button>';});
+    h+='<div class="fb" id="fb'+idx+'"></div></div>';
+  });
+  h+='<div id="gradebox"><div class="small" id="cnt" style="text-align:center;margin-bottom:6px"></div><button class="btn btn-main btn-block" id="grade">✔ 採点する</button></div><div id="after"></div>';
+  app.innerHTML=h;
+  document.getElementById('back').onclick=function(){go(S.n?('unit/'+S.n):'home');};
+  Array.prototype.forEach.call(app.querySelectorAll('.choice'),function(b){b.onclick=function(){pick(parseInt(b.getAttribute('data-i'),10),parseInt(b.getAttribute('data-k'),10));};});
+  document.getElementById('grade').onclick=grade;
+  updateCount();done();
+}
+function answered(){return S.items.filter(function(it){return it.sel>=0;}).length;}
+function updateCount(){var el=document.getElementById('cnt');if(el)el.textContent='答えた数 '+answered()+' / '+S.items.length+'問';}
+function pick(i,k){
+  if(S.graded)return;
+  S.items[i].sel=k;S.warned=false;
+  var g=document.getElementById('grade');if(g)g.textContent='✔ 採点する';
+  var w=document.getElementById('warnmsg');if(w)w.remove();
+  Array.prototype.forEach.call(document.querySelectorAll('#qc'+i+' .choice'),function(b){b.classList.toggle('sel',parseInt(b.getAttribute('data-k'),10)===k);});
+  updateCount();
+}
+function qUrl(it){return it.q.l||it.u.l;}
+function grade(){
+  if(S.graded)return;
+  var un=S.items.length-answered();
+  if(un>0&&!S.warned){
+    S.warned=true;
+    document.getElementById('grade').textContent='このまま採点する（答えていない問題は不正解になります）';
+    var gb=document.getElementById('gradebox');
+    if(!document.getElementById('warnmsg')){var d=document.createElement('div');d.id='warnmsg';d.className='warn';d.textContent='まだ答えていない問題が '+un+'問あります。';gb.insertBefore(d,gb.firstChild);}
+    return;
+  }
+  S.graded=true;
+  var okc=0,ng=[];
+  S.items.forEach(function(it,idx){
+    var ok=it.sel>=0&&it.opts[it.sel].ok,key=it.u.n+'-'+it.i;
+    if(ok){okc++;delete save.wrong[key];}else{ng.push(it);save.wrong[key]=true;}
+    var card=document.getElementById('qc'+idx);card.classList.add(ok?'ok':'ng');
+    Array.prototype.forEach.call(card.querySelectorAll('.choice'),function(b,k){b.disabled=true;b.classList.remove('sel');if(it.opts[k].ok)b.classList.add('right');else if(k===it.sel)b.classList.add('wrong');});
+    var fb='<div class="explain"><div class="verdict '+(ok?'ok':'ng')+'">'+(ok?'⭕ 正解！':(it.sel<0?'❌ 未回答':'❌ 不正解'))+'</div>'+esc(it.q.e)+'</div>';
+    if(!ok)fb+=revBtn(qUrl(it),'本編「'+esc(it.q.s)+'」へ',true);
+    document.getElementById('fb'+idx).innerHTML=fb;
+    if(ok){
+      card.classList.add('collapsed');
+      var ol=document.createElement('span');ol.className='okline';ol.textContent='⭕ 正解（タップで問題と解説を見る）';
+      ol.onclick=function(){card.classList.remove('collapsed');};
+      card.querySelector('.q-no').appendChild(document.createTextNode('　'));
+      card.querySelector('.q-no').appendChild(ol);
+    }
+  });
+  if(!S.only&&S.n){save.best[S.n]={c:okc,t:S.items.length};}
+  persist();
+  document.getElementById('gradebox').remove();
+  var total=S.items.length;
+  document.getElementById('sum').innerHTML='<div class="card"><div class="small" style="text-align:center">'+(S.only?'まちがい復習の結果':'採点結果')+'</div><div class="score">'+okc+' / '+total+'</div><div style="text-align:center;font-weight:700;color:'+(ng.length?'var(--red)':'var(--green)')+'">'+(ng.length?'まちがえた問題は '+ng.length+'問。下に表示しています。本編で復習しよう！':'🌸 全問正解！よくがんばりました 🌸')+'</div></div>';
+  if(okc>0)hanafubuki(ng.length?Math.min(okc*10,60):150);
+  var remain=wrongOf(S.n).length;
+  var a='<div class="row">';
+  if(remain>0)a+='<button class="btn btn-red" id="rt">🔁 まちがいだけやり直す（'+remain+'問）</button>';
+  if(S.n&&ng.length)a+='<a class="btn btn-gold" target="_blank" rel="noopener" href="'+unitByN(S.n).l+'">📘 本編で復習</a>';
+  a+='<button class="btn btn-sub" id="bk">← もどる（'+(S.n?'この単元へ':'単元一覧へ')+'）</button></div>';
+  if(S.n)a+='<div class="row"><button class="btn btn-sub" id="hm">単元一覧へ</button></div>';
+  document.getElementById('after').innerHTML=a;
+  var rt=document.getElementById('rt');if(rt)rt.onclick=function(){startQuiz(S.n,true);};
+  document.getElementById('bk').onclick=function(){go(S.n?('unit/'+S.n):'home');};
+  var hm=document.getElementById('hm');if(hm)hm.onclick=function(){go('home');};
+  done();
+}
+function textView(){
+  S=null;
+  var h='<div class="noprint"><button class="btn btn-sub" id="back">← もどる（単元一覧へ）</button> <button class="btn btn-main" id="pr">🖨 印刷する</button></div>';
+  h+='<h2>'+esc(C.title)+' ─ 重要ポイントまとめ</h2>';
+  h+='<div class="sheetbar noprint"><button class="btn btn-red" id="sheetbtn">🔴 赤シートを開く</button><span class="small">全単元の大事な言葉をまとめてかくせます。印刷は、いまの表示のまま出ます。</span></div>';
+  h+='<div class="sheetbox closed" id="sheetbox">';
+  UNITS.forEach(function(u){h+='<div class="card"><b>'+u.n+'　'+esc(u.t)+'</b><div class="small">'+esc(u.sub)+'</div><div style="margin-top:8px">'+ptsHtml(u)+'</div></div>';});
+  h+='</div>';
+  app.innerHTML=h;
+  bindSheet();
+  document.getElementById('back').onclick=function(){go('home');};
+  document.getElementById('pr').onclick=function(){window.print();};
+  done();
+}
+function route(){
+  var h=(location.hash||'#home').replace(/^#/,'');
+  if(h==='text')return textView();
+  var m=h.match(/^unit\/(\d+)$/);
+  if(m)return unitView(parseInt(m[1],10));
+  home();
+}
+window.addEventListener('hashchange',route);
+window.addEventListener('load',function(){if(window.renderMathInElement)math();});
+route();
+})();
+
+</script>
+</body>
+</html>
