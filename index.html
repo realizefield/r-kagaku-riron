@@ -192,6 +192,7 @@ tr:last-child td,tr:last-child th{border-bottom:0}
 <style>.katex{font-size:1.08em}.fb .katex,.pb .katex,.fbody .katex{line-height:1.2}</style>
 <style>.tw,.mn,.pb,.fb,.re{position:relative}.mn .md,.mn .mm{overflow-x:auto;overflow-y:hidden}.fb p,.re{overflow-x:auto;overflow-y:hidden;line-height:1.9}.fb p .katex,.re .katex,.mn .katex,.pb .katex{white-space:nowrap;display:inline-block;margin:.2em 0}</style>
 <style>.patlist{display:grid;gap:12px}.pat{position:relative;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:10px 14px;overflow-x:auto}.patt{font-weight:800;font-size:17px;margin-bottom:6px}.pats,.pate{font-size:14.5px;margin:4px 0}.pats b,.pate b{display:block;font-size:12.5px;color:var(--sub)}.pate ul{margin:.2em 0;padding-left:1.3em}.patw{background:rgba(47,127,208,.07);border-radius:10px;padding:6px 10px;margin:6px 0}.patw summary{cursor:pointer;font-weight:700;font-size:14.5px}.patb{padding:6px 2px 2px;line-height:2;overflow-x:auto}.patb .katex,.pate .katex,.patn .katex{white-space:nowrap;display:inline-block}.patn{font-size:13.5px;color:#a2401a;background:rgba(217,50,43,.07);border-radius:10px;padding:6px 10px;margin-top:6px}</style>
+<link rel="stylesheet" href="koe/koe.css">
 </head><body><div id="app"></div>
 <script>// 図データ  FIG.Fxx = {a:答え入り, q:問題用(空欄)}
 const FIG={};
@@ -11375,6 +11376,10 @@ Q("c10",2,"【類題】AgBr の飽和水溶液中の [$\\mathrm{Br^{-} }$] は�
 Q("c10",1,"【類題】0.10 mol/L の塩酸 1 L に AgCl は最大何 g 溶けるか。（Ksp＝$1.80\\times10^{-10}$（mol/L）²、AgCl＝143.5）","$2.6\\times10^{-7}$ g",["$1.9\\times10^{-3}$ g", "$1.8\\times10^{-9}$ g", "$2.6\\times10^{-6}$ g"],"👀 目のつけどころ：共通イオン効果：塩酸の $\\mathrm{Cl^{-} }$ があるので AgCl はほとんど溶けない（y はとても小さい → y＋c≒c）。<br>$[\\mathrm{Ag^+}]=y,\\ \\ [\\mathrm{Cl^-}]=y+0.10\\fallingdotseq0.10$<br>$y\\times0.10=1.80\\times10^{-10}\\ \\to\\ y=1.800\\times10^{-9}\\fallingdotseq 1.80\\times10^{-9}\\text{ mol/L}$<br>$w=1.80\\times10^{-9}\\times1\\times143.5=2.58\\times10^{-7}\\fallingdotseq 2.6\\times10^{-7}\\text{ g}$");
 
 /* ===== 理論化学 暗記マスター ===== */
+</script>
+<script src="koe/kaisetsu.js"></script>
+<script src="koe/koe.js"></script>
+<script>
 (function(){
 "use strict";
 var LSKEY="kogen_riron_v1";
@@ -11417,7 +11422,7 @@ function shell(){
   });
 }
 function go(tab,arg){
-  S.tab=tab;
+  S.tab=tab;if(window.KOE)KOE.leave();
   Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(b){b.classList.toggle("on",b.getAttribute("data-t")===tab);});
   var m=$("#main");m.innerHTML="";window.scrollTo(0,0);
   if(tab==="home")viewHome(m);
@@ -11447,15 +11452,15 @@ function viewHome(m){
   html+='<div class="chhead" style="--c:'+c.color+'"><span class="cb"></span>'+c.icon+' '+c.n+' <small>'+c.units.length+' 単元・'+cp.k+'/'+cp.tot+' 覚えた</small></div><div class="ugrid">';
   c.units.forEach(function(u){
     var p=prog(function(x){return x.u===u.id;});
-    html+='<div class="ucard" style="--c:'+u.color+'"><div class="uh"><span class="ui">'+u.icon+'</span><b>'+u.name+'</b></div><div class="track"><div class="fill" style="width:'+p.pct+'%"></div></div><div class="um">'+p.k+' / '+p.tot+' 覚えた</div><div class="ub"><button data-a="study" data-u="'+u.id+'">📖 まとめ</button><button data-a="cards" data-u="'+u.id+'">🃏 カード</button><button data-a="quiz" data-u="'+u.id+'">✏️ クイズ</button></div></div>';
+    html+='<div class="ucard" style="--c:'+u.color+'"><div class="uh"><span class="ui">'+u.icon+'</span><b>'+u.name+'</b></div><div class="track"><div class="fill" style="width:'+p.pct+'%"></div></div><div class="um">'+p.k+' / '+p.tot+' 覚えた</div><div class="ub">'+(window.KOE&&KOE.has(u.id)?'<button class="kub" data-a="koe" data-u="'+u.id+'">🔊 解説</button>':'')+'<button data-a="study" data-u="'+u.id+'">📖 まとめ</button><button data-a="cards" data-u="'+u.id+'">🃏 カード</button><button data-a="quiz" data-u="'+u.id+'">✏️ クイズ</button></div></div>';
   });
   html+='</div>';
   });
-  html+='<section class="card note"><h2>この教材について</h2><p>江原予備校の理論化学プリント（物質の状態：物質の三態と状態変化、粒子の結合と結晶、気体の法則、溶解度、希薄溶液の性質・コロイド、化学反応とエネルギー：熱化学、電池と電気分解、化学平衡）の内容から作りました。赤字の部分は「赤シート」で隠して練習できます。図は「図」タブでもまとめて見られます。</p><p class="small">進捗はこの端末のブラウザに保存されます。別の端末とは共有されません。</p><button class="btn small" id="reset">進捗をリセット</button><div id="rsbox"></div></section>';
+  html+='<section class="card note"><h2>この教材について</h2><p>江原予備校の理論化学プリント（物質の状態：物質の三態と状態変化、粒子の結合と結晶、気体の法則、溶解度、希薄溶液の性質・コロイド、化学反応とエネルギー：熱化学、電池と電気分解、化学平衡）の内容から作りました。赤字の部分は「赤シート」で隠して練習できます。図は「図」タブでもまとめて見られます。</p><p>「🔊 解説」では、四国めたんが声とポップで説明します。点線のついた言葉をタップすると、意味が出ます。</p><p class="small">音声：VOICEVOX 四国めたん</p><p class="small">進捗はこの端末のブラウザに保存されます。別の端末とは共有されません。</p><button class="btn small" id="reset">進捗をリセット</button><div id="rsbox"></div></section>';
   m.innerHTML=html;
   $("#today").onclick=function(){go("cards",{mode:"today"});};
   var w=$("#wr");if(w)w.onclick=function(){go("quiz",{wrongOnly:true});};
-  Array.prototype.forEach.call(m.querySelectorAll(".ub button"),function(b){b.onclick=function(){go(b.getAttribute("data-a"),{u:b.getAttribute("data-u")});};});
+  Array.prototype.forEach.call(m.querySelectorAll(".ub button"),function(b){b.onclick=function(){var a=b.getAttribute("data-a"),id=b.getAttribute("data-u");if(a==="koe"){go("study",{u:id});KOE.open(id);}else go(a,{u:id});};});
   $("#reset").onclick=function(){
     var b=$("#rsbox");b.innerHTML='<p class="small">本当にリセットしますか？ 覚えた記録と、まちがえた問題の記録が消えます。</p><button class="btn small danger" id="rs1">リセットする</button> <button class="btn small" id="rs0">やめる</button>';
     $("#rs1").onclick=function(){S.box={};S.wrong={};save();go("home");};
@@ -11562,6 +11567,7 @@ function viewStudy(m,arg){
       p.onclick=tg;p.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tg();}};
     });
     bindFigs(m);
+    if(window.KOE)KOE.study(m,cur);
     $("#gocards").onclick=function(){go("cards",{u:cur});};
     $("#goquiz").onclick=function(){go("quiz",{u:cur});};
   }
@@ -11720,6 +11726,7 @@ function viewFigs(m,arg){
 }
 
 /* ---- 起動 ---- */
+window.RIRON={go:go};
 shell();
 var h0=(location.hash||"").replace("#","");
 var m0=h0.match(/^study\/(\w+)$/);
