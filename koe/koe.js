@@ -133,18 +133,22 @@ function open(uid){
 var DIC={};
 UNITS.forEach(function(u){u.mn.forEach(function(x){
   if(/[$＝=→＋×÷「」]/.test(x.k))return;
-  x.k.replace(/（[^）]*）|\([^)]*\)/g,"").split(/[・／]/).forEach(function(w){
+  var ks=x.k.replace(/（[^）]*）|\([^)]*\)/g,"").split(/[・／]/),ms=x.m.split("／");
+  ks.forEach(function(w,i){
     w=w.trim();
     if(w.length<2||w.length>12||!/^[ぁ-んァ-ヶー一-龠々]+$/.test(w)||/から|[をがはにのてでとるいく]/.test(w))return;
-    (DIC[w]=DIC[w]||[]).push({u:u.id,k:x.k,m:x.m,d:x.d});
+    (DIC[w]=DIC[w]||[]).push({u:u.id,k:x.k,d:x.d,
+      /* 「溶媒・溶質・溶液」のようにまとめた語句は、その語の意味だけを出す。分けられないときは全体の見出しをつける */
+      m:ks.length===1?x.m:ms.length===ks.length&&x.m.indexOf("$")<0?ms[i].trim():x.k+"："+x.m});
   });
 });});
-/* どの単元でも同じ意味にならない、ふつうの言葉は点線にしない */
-["濃度","圧力","温度","分圧","触媒","硫化物"].forEach(function(w){if(DIC[w])DIC[w].own=1;});
+/* 暗記ワードが「その場面での使い方」だけを書いている言葉は、意味の説明にならないので外す */
+["濃度","圧力","温度","固体","混合気体","アルゴン","ボイル"].forEach(function(w){delete DIC[w];});
+if(DIC["触媒"])DIC["触媒"]=DIC["触媒"].filter(function(x){return x.m!=="移動しない";});
 var WORDS=Object.keys(DIC).sort(function(a,b){return b.length-a.length;}),RE=WORDS.length?new RegExp(WORDS.join("|"),"g"):null;
 function find(w,uid){
-  var a=DIC[w];if(!a)return null;
-  return a.filter(function(x){return x.u===uid;})[0]||(a.own?null:a.filter(function(x){return x.u.charAt(0)===uid.charAt(0);})[0]||a[0]);
+  var a=DIC[w];if(!a||!a.length)return null;
+  return a.filter(function(x){return x.u===uid;})[0]||a.filter(function(x){return x.u.charAt(0)===uid.charAt(0);})[0]||a[0];
 }
 var tip=null;
 function hideTip(){if(tip){tip.remove();tip=null;}}
