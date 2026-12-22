@@ -137,6 +137,7 @@ tr:last-child td,tr:last-child th{border-bottom:0}
 .opt.right{border-color:var(--ok);background:rgba(31,157,120,.12)}
 .opt.wrong{border-color:var(--ng);background:rgba(217,50,43,.1)}
 .opt:disabled{cursor:default;opacity:1;color:var(--ink)}
+.qlist{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:14px}.qlist .qcard{scroll-margin-top:60px}.qno{color:var(--c,var(--pri));font-size:15px;margin-right:8px}.qbar .cprog{margin:4px 0}.qbar .cprog span{white-space:nowrap}
 .fb{margin-top:14px;border-radius:12px;padding:10px 14px}
 .fb p{margin:.3em 0 0;font-size:14.5px}
 .fb.ok{background:rgba(31,157,120,.12);border:1px solid var(--ok)}
@@ -11641,7 +11642,7 @@ function viewQuiz(m,arg){
   function setup(){
     var cnt=QUIZ.filter(function(q){return inSel(cfg.u,q.u)&&q.i>=parseInt(cfg.imp,10);}).length;
     var wn=Object.keys(S.wrong).length;
-    var h='<h1 class="pg">✏️ 4択クイズ</h1><p class="lead">まちがえた問題は記録されて、あとでまとめて復習できます。</p><h2 class="sec">単元</h2>'+unitChips(cfg.u,null,true)+'<h2 class="sec">重要度</h2><div class="chips" id="imps">'+[["3","★★★ だけ"],["1","ぜんぶ"]].map(function(x){return '<button class="chip'+(cfg.imp===x[0]?" on":"")+'" data-i="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div><h2 class="sec">問題数</h2><div class="chips" id="ns">'+[5,10,20,30].map(function(x){return '<button class="chip'+(cfg.n===x?" on":"")+'" data-n="'+x+'">'+x+'問</button>';}).join("")+'</div><div class="btnrow center"><button class="btn primary big" id="start" '+(cnt?"":"disabled")+'>'+(cnt?"始める（"+Math.min(cnt,cfg.n)+"問）":"問題がありません")+'</button></div>'+(wn?'<div class="btnrow center"><button class="btn" id="wr">まちがえた問題 '+wn+'問を復習</button></div>':"");
+    var h='<h1 class="pg">✏️ 4択クイズ</h1><p class="lead">選んだ問題が1ページに全部並びます。選択肢を押すと、その場で答えと解説が出ます。まちがえた問題は記録されて、あとでまとめて復習できます。</p><h2 class="sec">単元</h2>'+unitChips(cfg.u,null,true)+'<h2 class="sec">重要度</h2><div class="chips" id="imps">'+[["3","★★★ だけ"],["1","ぜんぶ"]].map(function(x){return '<button class="chip'+(cfg.imp===x[0]?" on":"")+'" data-i="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div><h2 class="sec">問題数</h2><div class="chips" id="ns">'+[5,10,20,30].map(function(x){return '<button class="chip'+(cfg.n===x?" on":"")+'" data-n="'+x+'">'+x+'問</button>';}).join("")+'</div><div class="btnrow center"><button class="btn primary big" id="start" '+(cnt?"":"disabled")+'>'+(cnt?"始める（"+Math.min(cnt,cfg.n)+"問）":"問題がありません")+'</button></div>'+(wn?'<div class="btnrow center"><button class="btn" id="wr">まちがえた問題 '+wn+'問を復習</button></div>':"");
     m.innerHTML=h;
     bindPick(m,function(v){cfg.u=v;setup();});
     Array.prototype.forEach.call(m.querySelectorAll("#imps .chip"),function(b){b.onclick=function(){cfg.imp=b.getAttribute("data-i");setup();};});
@@ -11653,41 +11654,50 @@ function viewQuiz(m,arg){
   }
   setup();
 }
+// 選んだ問題を1ページに全部並べる。1問答えるごとにその場で正誤と解説を出し、全問答えたら下に結果を出す。
 function startQuiz(m,qs,title){
   if(!qs.length){m.innerHTML='<p class="lead">問題がありません。</p><div class="btnrow center"><button class="btn" id="b">もどる</button></div>';$("#b").onclick=function(){go("quiz");};return;}
-  var idx=0,score=0,miss=[];
-  function show(){
-    if(idx>=qs.length){finish();return;}
-    var q=qs[idx],u=UMAP[q.u];
+  var total=qs.length,answered=0,score=0,miss=[];
+  m.innerHTML='<div class="stickybar qbar"><div class="cprog"><div class="track"><div class="fill" id="qfill" style="width:0%"></div></div><span id="qcnt"></span></div></div><div class="qlist">'+qs.map(function(q,n){
+    var u=UMAP[q.u];
     var order=shuffle(q.o.map(function(t,i){return {t:t,c:i===q.a};}));
-    var h='<div class="cprog"><div class="track"><div class="fill" style="width:'+Math.round(idx*100/qs.length)+'%"></div></div><span>'+(idx+1)+' / '+qs.length+'</span></div><div class="qcard" style="--c:'+u.color+'"><div class="fmeta"><span class="fu">'+u.icon+" "+u.name.replace(/（.*$/,"")+'</span>'+stars(q.i)+'</div><div class="qq">'+q.q+'</div>'+(q.img?'<img class="qimg" src="'+q.img+'" alt="図">':'')+'<div class="opts">'+order.map(function(o,i){return '<button class="opt" data-c="'+(o.c?1:0)+'"><span class="ol">'+"ABCD"[i]+'</span><span>'+o.t+'</span></button>';}).join("")+'</div><div id="fb"></div></div>';
-    m.innerHTML=h;
-    var done=false;
-    Array.prototype.forEach.call(m.querySelectorAll(".opt"),function(b){b.onclick=function(){
-      if(done)return;done=true;
-      var right=b.getAttribute("data-c")==="1";
-      Array.prototype.forEach.call(m.querySelectorAll(".opt"),function(x){if(x.getAttribute("data-c")==="1")x.classList.add("right");x.disabled=true;});
-      if(!right){b.classList.add("wrong");}
-      if(right){score++;delete S.wrong[q.id];}else{S.wrong[q.id]=1;miss.push(q);}
-      save();
-      $("#fb").innerHTML='<div class="fb '+(right?"ok":"ng")+'"><b>'+(right?"⭕ 正解！":"❌ おしい！")+'</b><p>'+q.e+'</p>'+(q.eimg?'<img class="qimg" src="'+q.eimg+'" alt="答えの図">':'')+(q.pop?'<div class="btnrow center"><button class="btn" id="popb">🖼️ '+q.pop[0]+'（絵を見る）</button></div>':'')+'</div><div class="btnrow center"><button class="btn primary" id="nx">'+(idx+1>=qs.length?"結果を見る":"次の問題へ")+'</button></div>';
-      if(q.pop&&$("#popb"))$("#popb").onclick=function(){zoomImg(q.pop[1]);};
-      $("#nx").onclick=function(){idx++;show();};
-      $("#nx").focus();
-    };});
+    return '<div class="qcard" data-n="'+n+'" style="--c:'+u.color+'"><div class="fmeta"><span class="fu"><b class="qno">第'+(n+1)+'問</b>'+u.icon+" "+u.name.replace(/（.*$/,"")+'</span>'+stars(q.i)+'</div><div class="qq">'+q.q+'</div>'+(q.img?'<img class="qimg" src="'+q.img+'" alt="図">':'')+'<div class="opts">'+order.map(function(o,i){return '<button class="opt" data-c="'+(o.c?1:0)+'"><span class="ol">'+"ABCD"[i]+'</span><span>'+o.t+'</span></button>';}).join("")+'</div><div class="fbx" aria-live="polite"></div></div>';
+  }).join("")+'</div><div id="qend"></div>';
+  var cards=Array.prototype.slice.call(m.querySelectorAll(".qcard"));
+  function count(){
+    $("#qfill").style.width=Math.round(answered*100/total)+"%";
+    $("#qcnt").textContent=answered+" / "+total+" 問 回答・正解 "+score;
   }
-  function finish(){
-    var pct=Math.round(score*100/qs.length);
-    var h='<section class="done"><div class="big-emoji">'+(pct>=80?"🎉":pct>=50?"👍":"🌱")+'</div><h1>'+title+' けっか</h1><div class="score">'+score+' <small>/ '+qs.length+'</small></div><p class="lead">'+(pct>=80?"とてもよくできました！":pct>=50?"半分以上できています。まちがえたところを見直しましょう。":"まちがえたところが「伸びしろ」です。解説を読んで、もう一度やってみましょう。")+'</p>';
-    if(miss.length){h+='<div class="review"><h2>見直し</h2>'+miss.map(function(q){return '<div class="rv"><div class="rq">'+q.q+'</div>'+(q.img?'<img class="qimg" src="'+q.img+'" alt="図">':'')+'<div class="ra">答え：<b>'+q.o[q.a]+'</b></div><div class="re">'+q.e+'</div>'+(q.eimg?'<img class="qimg" src="'+q.eimg+'" alt="答えの図">':'')+'</div>';}).join("")+'</div>';}
-    h+='<div class="btnrow center">'+(miss.length?'<button class="btn primary" id="retry">まちがえた問題をもう一度</button>':"")+'<button class="btn" id="new">別の問題をやる</button><button class="btn" id="home">ホームへ</button></div></section>';
-    m.innerHTML=h;
+  cards.forEach(function(card,n){
+    var q=qs[n],opts=Array.prototype.slice.call(card.querySelectorAll(".opt"));
+    opts.forEach(function(b){b.onclick=function(){
+      if(card.classList.contains("answered"))return;
+      card.classList.add("answered");answered++;
+      var right=b.getAttribute("data-c")==="1";
+      opts.forEach(function(x){if(x.getAttribute("data-c")==="1")x.classList.add("right");x.disabled=true;});
+      if(right){score++;delete S.wrong[q.id];}else{b.classList.add("wrong");S.wrong[q.id]=1;miss.push(q);}
+      save();
+      var fb=card.querySelector(".fbx");
+      fb.innerHTML='<div class="fb '+(right?"ok":"ng")+'"><b>'+(right?"⭕ 正解！":"❌ おしい！")+'</b><p>'+q.e+'</p>'+(q.eimg?'<img class="qimg" src="'+q.eimg+'" alt="答えの図">':'')+(q.pop?'<div class="btnrow center"><button class="btn popb">🖼️ '+q.pop[0]+'（絵を見る）</button></div>':'')+'</div>';
+      if(q.pop)fb.querySelector(".popb").onclick=function(){zoomImg(q.pop[1]);};
+      count();end();
+    };});
+  });
+  function end(){
+    var box=$("#qend");
+    if(answered<total){
+      box.innerHTML='<div class="btnrow center"><button class="btn" id="rest">まだ答えていない問題へ（あと'+(total-answered)+'問）</button></div>';
+      $("#rest").onclick=function(){cards.filter(function(c){return !c.classList.contains("answered");})[0].scrollIntoView();};
+      return;
+    }
+    var pct=Math.round(score*100/total);
+    box.innerHTML='<section class="done"><div class="big-emoji">'+(pct>=80?"🎉":pct>=50?"👍":"🌱")+'</div><h1>'+title+' けっか</h1><div class="score">'+score+' <small>/ '+total+'</small></div><p class="lead">'+(pct>=80?"とてもよくできました！":pct>=50?"半分以上できています。まちがえたところを見直しましょう。":"まちがえたところが「伸びしろ」です。解説を読んで、もう一度やってみましょう。")+'</p><div class="btnrow center">'+(miss.length?'<button class="btn primary" id="retry">まちがえた問題をもう一度（'+miss.length+'問）</button>':"")+'<button class="btn" id="new">別の問題をやる</button><button class="btn" id="home">ホームへ</button></div></section>';
     if(pct>=70)burst();
     var r=$("#retry");if(r)r.onclick=function(){startQuiz(m,shuffle(miss),"まちがえた問題");};
     $("#new").onclick=function(){go("quiz");};
     $("#home").onclick=function(){go("home");};
   }
-  show();
+  count();end();window.scrollTo(0,0);
 }
 
 /* ---- 図 ---- */
